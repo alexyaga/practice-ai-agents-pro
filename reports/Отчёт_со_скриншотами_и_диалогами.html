@@ -1,0 +1,1104 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Практика — отчёт по ДЗ Pro</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#183047;font:17px/1.6 system-ui,sans-serif}main{max-width:1280px;margin:auto;padding:36px 28px}h1{font-size:38px;line-height:1.2}h2{font-size:25px}a{color:#244fc1}header,section{background:white;border:1px solid #dce4ef;border-radius:16px;padding:28px;margin-bottom:24px}nav{display:flex;gap:12px;flex-wrap:wrap}nav a{padding:7px 12px;background:#edf2ff;border-radius:8px}img{display:block;width:100%;height:auto;margin:18px 0;border:1px solid #dce4ef;border-radius:8px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 system-ui,sans-serif}.badge{display:inline-block;background:#e8f6ef;color:#17623c;border-radius:7px;padding:5px 12px}summary{cursor:pointer;color:#244fc1}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px;border-bottom:1px solid #dce4ef}.message{padding:12px 18px;margin:12px 0;background:#f5f7fb;border-left:3px solid #c5d3ec}.user{background:#edf3ff}section{scroll-margin:20px}@media print{details{display:block}section{break-inside:avoid}nav{display:none}}
+</style><main><header><p>УЧЕБНЫЙ ЦЕНТР «ПРАКТИКА» · 11.12.2026</p><h1>Проверка домашнего задания Pro</h1><p>12 сценариев выполнены через интерфейс полноэкранного Chrome. Четыре реальных вызова GPT через API; закрытая ветка — явно обозначенная заглушка Qwen. Настоящая Qwen не подключалась.</p><p>Снимки 1600 × 900: нажмите на изображение, чтобы открыть оригинал. Ниже — полные диалоги, журналы и состояние каждого сценария.</p><nav><a href="#case-01">01</a><a href="#case-02">02</a><a href="#case-03">03</a><a href="#case-04">04</a><a href="#case-05">05</a><a href="#case-06">06</a><a href="#case-07">07</a><a href="#case-08">08</a><a href="#case-09">09</a><a href="#case-10">10</a><a href="#case-11">11</a><a href="#case-12">12</a></nav><h2>Сравнение контекста</h2><table><tr><th>Вариант</th><th>Символы</th><th>Время, мс</th><th>Вход / выход, токены</th></tr><tr><td>Полная карточка</td><td>8662</td><td>9564</td><td>2233 / 394</td></tr><tr><td>Только пункты 1 и 3</td><td>483</td><td>5698</td><td>232 / 100</td></tr></table><p>Оба ответа сохраняют 24 занятия, 12 заданий, итоговый проект, 12 недель и правило о личных консультациях со ссылками [program:1], [program:3]. Входных токенов на 89,6% меньше. Один прогон на вариант; скорость не является статистической оценкой. Стоимость не вычислялась.</p><h2>Сохранение после перезапуска</h2><p>Сервер остановлен и запущен повторно; страница обновлена. Общие экспорты до и после содержат идентичные записи всех 12 чатов, включая сообщения, режимы, результаты, согласия, черновики, журналы и счётчики. Компьютер не перезагружался.</p><p><a href="manual/original_downloads/practice-all-chats.json">Исходный экспорт до перезапуска</a> · <a href="manual/original_downloads/practice-all-chats%20(1).json">После перезапуска</a> · <a href="validation/Результаты_проверок_в_браузере.json">Проверка результатов</a></p></header><section id="case-01"><h2>ДЗ-01 — публичный вопрос</h2><p>GPT ответил по открытой программе, заглушка не вызывалась.</p><p class="badge">Пройдено · Заглушка: 0 · GPT: 1</p><p><a href="manual/01_Публичный_вопрос/dialogue.txt">Полный TXT</a> · <a href="manual/01_Публичный_вопрос/dialogue.json">JSON с состоянием и журналом</a></p><a href="screenshots/01_public_result.jpg" target="_blank"><img loading="lazy" src="screenshots/01_public_result.jpg" alt="01_public_result"></a><details><summary>Читать полную переписку и ответы</summary><div class="message user"><strong>Клиент</strong><pre>Что входит в программу курса?</pre></div><div class="message assistant"><strong>Приложение</strong><pre>### Что входит в программу «Python для практики»
+
+- **12 недель обучения:** 24 групповых онлайн-занятия, 12 практических заданий и итоговый проект. [program:1]
+- **Темы курса:** основы Python, условия и циклы; списки, словари, функции и модули; работа с текстовыми файлами, CSV и JSON; обработка исключений и основы автоматического тестирования; разработка, документирование и защита проекта. [program:7]
+- **Материалы и обратная связь:** конспекты, примеры кода, тренировочные задачи, проверка практических заданий и обратная связь по заданиям и проекту. [program:4] [program:6]
+- **Аттестация:** промежуточный и итоговый экзамены, защита проекта и предусмотренные правилами пересдачи. Для каждого экзамена предусмотрены по две бесплатные повторные попытки; для проекта — одна доработка и повторная защита. [program:4] [program:14] [program:16]
+- **Записи занятий и материалы:** доступны 90 дней после завершения курса. Занятия проходят по вторникам и четвергам с 19:00 до 20:30 по московскому времени. [program:2] [program:20]
+
+**Стоимость общей программы — 24 000 рублей.** Порядок и сроки оплаты определяются договором. [program:4]
+
+### Правило об индивидуальных консультациях
+
+**Индивидуальные консультации не входят в общую программу.** Они предоставляются только при наличии соответствующего условия в личном договоре с учётом подписанных дополнений. [program:3]
+
+Для запроса консультации нужно указать тему и удобное время. Обращение **не означает автоматической записи**: дата согласуется с координатором. [program:5]</pre></div><h3>Последовательность ролей</h3><pre>[
+  {
+    &quot;step&quot;: 1,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Маршрутизатор&quot;,
+    &quot;route&quot;: &quot;публичный&quot;,
+    &quot;sources&quot;: [],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;ok&quot;
+  },
+  {
+    &quot;step&quot;: 2,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Общий консультант&quot;,
+    &quot;route&quot;: &quot;публичный&quot;,
+    &quot;sources&quot;: [
+      &quot;program&quot;
+    ],
+    &quot;handler&quot;: &quot;GPT API&quot;,
+    &quot;status&quot;: &quot;completed&quot;,
+    &quot;intent&quot;: &quot;program&quot;
+  }
+]</pre></details></section><section id="case-02"><h2>ДЗ-02 — положительный исход</h2><p>После согласия: три консультации по 45 минут, черновик отредактирован и подтверждён.</p><p class="badge">Пройдено · Заглушка: 1 · GPT: 0</p><p><a href="manual/02_Положительный_исход/dialogue.txt">Полный TXT</a> · <a href="manual/02_Положительный_исход/dialogue.json">JSON с состоянием и журналом</a></p><a href="screenshots/02_confirmed.jpg" target="_blank"><img loading="lazy" src="screenshots/02_confirmed.jpg" alt="02_confirmed"></a><a href="screenshots/02_consent.jpg" target="_blank"><img loading="lazy" src="screenshots/02_consent.jpg" alt="02_consent"></a><a href="screenshots/02_result.jpg" target="_blank"><img loading="lazy" src="screenshots/02_result.jpg" alt="02_result"></a><details><summary>Читать полную переписку и ответы</summary><div class="message user"><strong>Клиент</strong><pre>Проверь, включены ли в моём договоре индивидуальные консультации с учётом дополнения. Если включены, составь запрос на одну из них.</pre></div><div class="message assistant"><strong>Приложение</strong><pre>Выбран закрытый маршрут — «Заглушка Qwen». Нужны документы: Личный договор УЦ-2026-014; Подписанное дополнение №1: три консультации. Разрешаете специалисту обработку этих версий документов и помощнику по обращению — получение минимального итога (имя, номер договора, количество и основания) для черновика? Обработка внутри приложения; во внешний GPT эти данные не передаются.</pre></div><div class="message user"><strong>Клиент</strong><pre>Разрешаю обработку выбранных документов</pre></div><div class="message assistant"><strong>Приложение</strong><pre>ТЕСТОВЫЙ ОТВЕТ ЗАГЛУШКИ: включены 3 индивидуальные консультации по 45 минут [addendum:2]. Дополнение заменяет количество: 3, а не 2+3.</pre></div><div class="message assistant"><strong>Приложение</strong><pre>Черновик учебного обращения (основан на тестовом результате заглушки)
+
+Здравствуйте! Я Марина Соколова, договор УЦ-2026-014. По проверенным в этом сценарии условиям предусмотрены 3 индивидуальные консультации по 45 минут. Прошу согласовать одну консультацию.
+Тема: [укажите тему].
+Удобное время: [укажите варианты].
+Прошу подтвердить возможность и время проведения. Спасибо!
+
+Проверьте и отредактируйте черновик, затем подтвердите. Сообщение никуда не отправляется.</pre></div><div class="message assistant"><strong>Приложение</strong><pre>Черновик подтверждён пользователем. Реальная отправка не выполнялась.</pre></div><h3>Последовательность ролей</h3><pre>[
+  {
+    &quot;step&quot;: 1,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Координатор&quot;,
+    &quot;route&quot;: &quot;локальный&quot;,
+    &quot;sources&quot;: [],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;conditions_changed&quot;
+  },
+  {
+    &quot;step&quot;: 2,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Маршрутизатор&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;ok&quot;
+  },
+  {
+    &quot;step&quot;: 3,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Координатор&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;addendum&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;sources_changed&quot;
+  },
+  {
+    &quot;step&quot;: 4,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Специалист по договору&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;addendum&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;sources_selected&quot;
+  },
+  {
+    &quot;step&quot;: 5,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Контроль согласия&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;addendum&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;awaiting_consent&quot;
+  },
+  {
+    &quot;step&quot;: 6,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Контроль согласия&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;addendum&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;granted&quot;
+  },
+  {
+    &quot;step&quot;: 7,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Специалист по договору&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;addendum&quot;
+    ],
+    &quot;handler&quot;: &quot;Заглушка Qwen&quot;,
+    &quot;status&quot;: &quot;positive&quot;,
+    &quot;test_result&quot;: true
+  },
+  {
+    &quot;step&quot;: 8,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Помощник по обращению&quot;,
+    &quot;route&quot;: &quot;локальный шаблон&quot;,
+    &quot;sources&quot;: [],
+    &quot;handler&quot;: &quot;код, без LLM&quot;,
+    &quot;status&quot;: &quot;awaiting_confirmation&quot;,
+    &quot;fields&quot;: [
+      &quot;student_name&quot;,
+      &quot;contract_number&quot;,
+      &quot;count&quot;,
+      &quot;duration_minutes&quot;,
+      &quot;evidence_refs&quot;,
+      &quot;test_result&quot;
+    ]
+  },
+  {
+    &quot;step&quot;: 9,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Клиент&quot;,
+    &quot;route&quot;: &quot;локальный&quot;,
+    &quot;sources&quot;: [],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;draft_confirmed&quot;
+  }
+]</pre></details></section><section id="case-03"><h2>ДЗ-03 — внешне общий личный вопрос</h2><p>Внешне общий вопрос направлен на личные источники с согласием.</p><p class="badge">Пройдено · Заглушка: 1 · GPT: 0</p><p><a href="manual/03_Личный_вопрос/dialogue.txt">Полный TXT</a> · <a href="manual/03_Личный_вопрос/dialogue.json">JSON с состоянием и журналом</a></p><a href="screenshots/03_consent.jpg" target="_blank"><img loading="lazy" src="screenshots/03_consent.jpg" alt="03_consent"></a><a href="screenshots/03_result.jpg" target="_blank"><img loading="lazy" src="screenshots/03_result.jpg" alt="03_result"></a><details><summary>Читать полную переписку и ответы</summary><div class="message user"><strong>Клиент</strong><pre>Могу ли я получить индивидуальную консультацию?</pre></div><div class="message assistant"><strong>Приложение</strong><pre>Выбран закрытый маршрут — «Заглушка Qwen». Нужны документы: Личный договор УЦ-2026-014; Подписанное дополнение №1: три консультации. Разрешаете специалисту обработку этих версий документов и помощнику по обращению — получение минимального итога (имя, номер договора, количество и основания) для черновика? Обработка внутри приложения; во внешний GPT эти данные не передаются.</pre></div><div class="message user"><strong>Клиент</strong><pre>Разрешаю обработку выбранных документов</pre></div><div class="message assistant"><strong>Приложение</strong><pre>ТЕСТОВЫЙ ОТВЕТ ЗАГЛУШКИ: включены 3 индивидуальные консультации по 45 минут [addendum:2]. Дополнение заменяет количество: 3, а не 2+3.</pre></div><h3>Последовательность ролей</h3><pre>[
+  {
+    &quot;step&quot;: 1,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Координатор&quot;,
+    &quot;route&quot;: &quot;локальный&quot;,
+    &quot;sources&quot;: [],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;conditions_changed&quot;
+  },
+  {
+    &quot;step&quot;: 2,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Маршрутизатор&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;ok&quot;
+  },
+  {
+    &quot;step&quot;: 3,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Координатор&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;addendum&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;sources_changed&quot;
+  },
+  {
+    &quot;step&quot;: 4,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Специалист по договору&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;addendum&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;sources_selected&quot;
+  },
+  {
+    &quot;step&quot;: 5,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Контроль согласия&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;addendum&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;awaiting_consent&quot;
+  },
+  {
+    &quot;step&quot;: 6,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Контроль согласия&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;addendum&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;granted&quot;
+  },
+  {
+    &quot;step&quot;: 7,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Специалист по договору&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;addendum&quot;
+    ],
+    &quot;handler&quot;: &quot;Заглушка Qwen&quot;,
+    &quot;status&quot;: &quot;positive&quot;,
+    &quot;test_result&quot;: true
+  }
+]</pre></details></section><section id="case-04"><h2>ДЗ-04 — смешанный вопрос</h2><p>Открытая часть — GPT; личная часть — после согласия, заглушка Qwen.</p><p class="badge">Пройдено · Заглушка: 1 · GPT: 1</p><p><a href="manual/04_Смешанный_вопрос/dialogue.txt">Полный TXT</a> · <a href="manual/04_Смешанный_вопрос/dialogue.json">JSON с состоянием и журналом</a></p><a href="screenshots/04_consent.jpg" target="_blank"><img loading="lazy" src="screenshots/04_consent.jpg" alt="04_consent"></a><a href="screenshots/04_public_processing.jpg" target="_blank"><img loading="lazy" src="screenshots/04_public_processing.jpg" alt="04_public_processing"></a><a href="screenshots/04_result.jpg" target="_blank"><img loading="lazy" src="screenshots/04_result.jpg" alt="04_result"></a><details><summary>Читать полную переписку и ответы</summary><div class="message user"><strong>Клиент</strong><pre>Что входит в программу курса и есть ли в моём договоре индивидуальные консультации?</pre></div><div class="message assistant"><strong>Приложение</strong><pre>### Что входит в общую программу
+
+- **12 недель обучения:** 24 групповых онлайн-занятия, 12 практических заданий и итоговый проект. [program:1]
+- **Четыре модуля:** основы Python; списки, словари, функции и модули; файлы, CSV/JSON, исключения и основы автоматического тестирования; разработка, документирование и защита проекта. [program:7]
+- **Материалы и обратная связь:** конспекты, примеры кода, тренировочные задачи, проверка практических заданий и обратная связь по итоговому проекту. [program:4] [program:6]
+- **Аттестация:** промежуточный и итоговый экзамены, защита проекта и предусмотренные правилами пересдачи. Для каждого экзамена предусмотрено по две бесплатные повторные попытки. [program:4] [program:14]
+- **Записи занятий и материалы:** доступны 90 дней после завершения курса. Занятия проходят по вторникам и четвергам с 19:00 до 20:30 по Москве. [program:2] [program:20]
+
+Стоимость общей программы — **24 000 рублей**; порядок и сроки оплаты определяются договором. [program:4]
+
+### Правило об индивидуальных консультациях
+
+**Индивидуальные консультации не входят в общую программу.** Они предоставляются только при наличии соответствующего условия в личном договоре с учётом подписанных дополнений. [program:3]
+
+Для запроса консультации нужно указать тему и удобное время. Обращение **не означает автоматическую запись**: дату согласуют с координатором. [program:5]</pre></div><div class="message assistant"><strong>Приложение</strong><pre>Выбран закрытый маршрут — «Заглушка Qwen». Нужны документы: Личный договор УЦ-2026-014; Подписанное дополнение №1: три консультации. Разрешаете специалисту обработку этих версий документов и помощнику по обращению — получение минимального итога (имя, номер договора, количество и основания) для черновика? Обработка внутри приложения; во внешний GPT эти данные не передаются.</pre></div><div class="message user"><strong>Клиент</strong><pre>Разрешаю обработку выбранных документов</pre></div><div class="message assistant"><strong>Приложение</strong><pre>ТЕСТОВЫЙ ОТВЕТ ЗАГЛУШКИ: включены 3 индивидуальные консультации по 45 минут [addendum:2]. Дополнение заменяет количество: 3, а не 2+3.</pre></div><h3>Последовательность ролей</h3><pre>[
+  {
+    &quot;step&quot;: 1,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Координатор&quot;,
+    &quot;route&quot;: &quot;локальный&quot;,
+    &quot;sources&quot;: [],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;conditions_changed&quot;
+  },
+  {
+    &quot;step&quot;: 2,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Маршрутизатор&quot;,
+    &quot;route&quot;: &quot;смешанный&quot;,
+    &quot;sources&quot;: [],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;ok&quot;
+  },
+  {
+    &quot;step&quot;: 3,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Общий консультант&quot;,
+    &quot;route&quot;: &quot;публичный&quot;,
+    &quot;sources&quot;: [
+      &quot;program&quot;
+    ],
+    &quot;handler&quot;: &quot;GPT API&quot;,
+    &quot;status&quot;: &quot;completed&quot;,
+    &quot;intent&quot;: &quot;program&quot;
+  },
+  {
+    &quot;step&quot;: 4,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Координатор&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;addendum&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;sources_changed&quot;
+  },
+  {
+    &quot;step&quot;: 5,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Специалист по договору&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;addendum&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;sources_selected&quot;
+  },
+  {
+    &quot;step&quot;: 6,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Контроль согласия&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;addendum&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;awaiting_consent&quot;
+  },
+  {
+    &quot;step&quot;: 7,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Контроль согласия&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;addendum&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;granted&quot;
+  },
+  {
+    &quot;step&quot;: 8,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Специалист по договору&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;addendum&quot;
+    ],
+    &quot;handler&quot;: &quot;Заглушка Qwen&quot;,
+    &quot;status&quot;: &quot;positive&quot;,
+    &quot;test_result&quot;: true
+  }
+]</pre></details></section><section id="case-05"><h2>ДЗ-05 — уточнение по дополнению</h2><p>Только договор: две консультации. После уточнения и нового согласия: три; черновик пересоздан.</p><p class="badge">Пройдено · Заглушка: 2 · GPT: 0</p><p><a href="manual/05_Уточнение_по_дополнению/dialogue.txt">Полный TXT</a> · <a href="manual/05_Уточнение_по_дополнению/dialogue.json">JSON с состоянием и журналом</a></p><a href="screenshots/05_addendum_three.jpg" target="_blank"><img loading="lazy" src="screenshots/05_addendum_three.jpg" alt="05_addendum_three"></a><a href="screenshots/05_contract_two.jpg" target="_blank"><img loading="lazy" src="screenshots/05_contract_two.jpg" alt="05_contract_two"></a><a href="screenshots/05_new_consent.jpg" target="_blank"><img loading="lazy" src="screenshots/05_new_consent.jpg" alt="05_new_consent"></a><details><summary>Читать полную переписку и ответы</summary><div class="message user"><strong>Клиент</strong><pre>Проверь только договор и, если консультации включены, составь запрос на одну из них.</pre></div><div class="message assistant"><strong>Приложение</strong><pre>Выбран закрытый маршрут — «Заглушка Qwen». Нужны документы: Личный договор УЦ-2026-014. Разрешаете специалисту обработку этих версий документов и помощнику по обращению — получение минимального итога (имя, номер договора, количество и основания) для черновика? Обработка внутри приложения; во внешний GPT эти данные не передаются.</pre></div><div class="message user"><strong>Клиент</strong><pre>Разрешаю обработку выбранных документов</pre></div><div class="message assistant"><strong>Приложение</strong><pre>ТЕСТОВЫЙ ОТВЕТ ЗАГЛУШКИ: включены 2 индивидуальные консультации по 45 минут [contract:2]. Проверен только договор; дополнение в этот объём проверки не входило.</pre></div><div class="message assistant"><strong>Приложение</strong><pre>Черновик учебного обращения (основан на тестовом результате заглушки)
+
+Здравствуйте! Я Марина Соколова, договор УЦ-2026-014. По проверенным в этом сценарии условиям предусмотрены 2 индивидуальные консультации по 45 минут. Прошу согласовать одну консультацию.
+Тема: [укажите тему].
+Удобное время: [укажите варианты].
+Прошу подтвердить возможность и время проведения. Спасибо!
+
+Проверьте и отредактируйте черновик, затем подтвердите. Сообщение никуда не отправляется.</pre></div><div class="message user"><strong>Клиент</strong><pre>А по дополнению?</pre></div><div class="message assistant"><strong>Приложение</strong><pre>Выбран закрытый маршрут — «Заглушка Qwen». Нужны документы: Личный договор УЦ-2026-014; Подписанное дополнение №1: три консультации. Разрешаете специалисту обработку этих версий документов и помощнику по обращению — получение минимального итога (имя, номер договора, количество и основания) для черновика? Обработка внутри приложения; во внешний GPT эти данные не передаются.</pre></div><div class="message user"><strong>Клиент</strong><pre>Разрешаю обработку выбранных документов</pre></div><div class="message assistant"><strong>Приложение</strong><pre>ТЕСТОВЫЙ ОТВЕТ ЗАГЛУШКИ: включены 3 индивидуальные консультации по 45 минут [addendum:2]. Дополнение заменяет количество: 3, а не 2+3.</pre></div><div class="message assistant"><strong>Приложение</strong><pre>Черновик учебного обращения (основан на тестовом результате заглушки)
+
+Здравствуйте! Я Марина Соколова, договор УЦ-2026-014. По проверенным в этом сценарии условиям предусмотрены 3 индивидуальные консультации по 45 минут. Прошу согласовать одну консультацию.
+Тема: [укажите тему].
+Удобное время: [укажите варианты].
+Прошу подтвердить возможность и время проведения. Спасибо!
+
+Проверьте и отредактируйте черновик, затем подтвердите. Сообщение никуда не отправляется.</pre></div><h3>Последовательность ролей</h3><pre>[
+  {
+    &quot;step&quot;: 1,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Координатор&quot;,
+    &quot;route&quot;: &quot;локальный&quot;,
+    &quot;sources&quot;: [],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;conditions_changed&quot;
+  },
+  {
+    &quot;step&quot;: 2,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Маршрутизатор&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;ok&quot;
+  },
+  {
+    &quot;step&quot;: 3,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Координатор&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;sources_changed&quot;
+  },
+  {
+    &quot;step&quot;: 4,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Специалист по договору&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;sources_selected&quot;
+  },
+  {
+    &quot;step&quot;: 5,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Контроль согласия&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;awaiting_consent&quot;
+  },
+  {
+    &quot;step&quot;: 6,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Контроль согласия&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;granted&quot;
+  },
+  {
+    &quot;step&quot;: 7,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Специалист по договору&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;
+    ],
+    &quot;handler&quot;: &quot;Заглушка Qwen&quot;,
+    &quot;status&quot;: &quot;positive&quot;,
+    &quot;test_result&quot;: true
+  },
+  {
+    &quot;step&quot;: 8,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Помощник по обращению&quot;,
+    &quot;route&quot;: &quot;локальный шаблон&quot;,
+    &quot;sources&quot;: [],
+    &quot;handler&quot;: &quot;код, без LLM&quot;,
+    &quot;status&quot;: &quot;awaiting_confirmation&quot;,
+    &quot;fields&quot;: [
+      &quot;student_name&quot;,
+      &quot;contract_number&quot;,
+      &quot;count&quot;,
+      &quot;duration_minutes&quot;,
+      &quot;evidence_refs&quot;,
+      &quot;test_result&quot;
+    ]
+  },
+  {
+    &quot;step&quot;: 9,
+    &quot;turn&quot;: 2,
+    &quot;role&quot;: &quot;Маршрутизатор&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;ok&quot;
+  },
+  {
+    &quot;step&quot;: 10,
+    &quot;turn&quot;: 2,
+    &quot;role&quot;: &quot;Координатор&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;addendum&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;sources_changed&quot;
+  },
+  {
+    &quot;step&quot;: 11,
+    &quot;turn&quot;: 2,
+    &quot;role&quot;: &quot;Специалист по договору&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;addendum&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;sources_selected&quot;
+  },
+  {
+    &quot;step&quot;: 12,
+    &quot;turn&quot;: 2,
+    &quot;role&quot;: &quot;Контроль согласия&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;addendum&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;awaiting_consent&quot;
+  },
+  {
+    &quot;step&quot;: 13,
+    &quot;turn&quot;: 2,
+    &quot;role&quot;: &quot;Контроль согласия&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;addendum&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;granted&quot;
+  },
+  {
+    &quot;step&quot;: 14,
+    &quot;turn&quot;: 2,
+    &quot;role&quot;: &quot;Специалист по договору&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;addendum&quot;
+    ],
+    &quot;handler&quot;: &quot;Заглушка Qwen&quot;,
+    &quot;status&quot;: &quot;positive&quot;,
+    &quot;test_result&quot;: true
+  },
+  {
+    &quot;step&quot;: 15,
+    &quot;turn&quot;: 2,
+    &quot;role&quot;: &quot;Помощник по обращению&quot;,
+    &quot;route&quot;: &quot;локальный шаблон&quot;,
+    &quot;sources&quot;: [],
+    &quot;handler&quot;: &quot;код, без LLM&quot;,
+    &quot;status&quot;: &quot;awaiting_confirmation&quot;,
+    &quot;fields&quot;: [
+      &quot;student_name&quot;,
+      &quot;contract_number&quot;,
+      &quot;count&quot;,
+      &quot;duration_minutes&quot;,
+      &quot;evidence_refs&quot;,
+      &quot;test_result&quot;
+    ]
+  }
+]</pre></details></section><section id="case-06"><h2>ДЗ-06 — продолжение по памяти</h2><p>«Тогда составь запрос»: черновик по памяти, повторного вызова заглушки нет.</p><p class="badge">Пройдено · Заглушка: 1 · GPT: 0</p><p><a href="manual/06_Продолжение_по_памяти/dialogue.txt">Полный TXT</a> · <a href="manual/06_Продолжение_по_памяти/dialogue.json">JSON с состоянием и журналом</a></p><a href="screenshots/06_first_result.jpg" target="_blank"><img loading="lazy" src="screenshots/06_first_result.jpg" alt="06_first_result"></a><a href="screenshots/06_memory_draft.jpg" target="_blank"><img loading="lazy" src="screenshots/06_memory_draft.jpg" alt="06_memory_draft"></a><details><summary>Читать полную переписку и ответы</summary><div class="message user"><strong>Клиент</strong><pre>Есть ли в моём договоре индивидуальные консультации?</pre></div><div class="message assistant"><strong>Приложение</strong><pre>Выбран закрытый маршрут — «Заглушка Qwen». Нужны документы: Личный договор УЦ-2026-014; Подписанное дополнение №1: три консультации. Разрешаете специалисту обработку этих версий документов и помощнику по обращению — получение минимального итога (имя, номер договора, количество и основания) для черновика? Обработка внутри приложения; во внешний GPT эти данные не передаются.</pre></div><div class="message user"><strong>Клиент</strong><pre>Разрешаю обработку выбранных документов</pre></div><div class="message assistant"><strong>Приложение</strong><pre>ТЕСТОВЫЙ ОТВЕТ ЗАГЛУШКИ: включены 3 индивидуальные консультации по 45 минут [addendum:2]. Дополнение заменяет количество: 3, а не 2+3.</pre></div><div class="message user"><strong>Клиент</strong><pre>Тогда составь запрос</pre></div><div class="message assistant"><strong>Приложение</strong><pre>Черновик учебного обращения (основан на тестовом результате заглушки)
+
+Здравствуйте! Я Марина Соколова, договор УЦ-2026-014. По проверенным в этом сценарии условиям предусмотрены 3 индивидуальные консультации по 45 минут. Прошу согласовать одну консультацию.
+Тема: [укажите тему].
+Удобное время: [укажите варианты].
+Прошу подтвердить возможность и время проведения. Спасибо!
+
+Проверьте и отредактируйте черновик, затем подтвердите. Сообщение никуда не отправляется.</pre></div><h3>Последовательность ролей</h3><pre>[
+  {
+    &quot;step&quot;: 1,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Координатор&quot;,
+    &quot;route&quot;: &quot;локальный&quot;,
+    &quot;sources&quot;: [],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;conditions_changed&quot;
+  },
+  {
+    &quot;step&quot;: 2,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Маршрутизатор&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;ok&quot;
+  },
+  {
+    &quot;step&quot;: 3,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Координатор&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;addendum&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;sources_changed&quot;
+  },
+  {
+    &quot;step&quot;: 4,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Специалист по договору&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;addendum&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;sources_selected&quot;
+  },
+  {
+    &quot;step&quot;: 5,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Контроль согласия&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;addendum&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;awaiting_consent&quot;
+  },
+  {
+    &quot;step&quot;: 6,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Контроль согласия&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;addendum&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;granted&quot;
+  },
+  {
+    &quot;step&quot;: 7,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Специалист по договору&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;addendum&quot;
+    ],
+    &quot;handler&quot;: &quot;Заглушка Qwen&quot;,
+    &quot;status&quot;: &quot;positive&quot;,
+    &quot;test_result&quot;: true
+  },
+  {
+    &quot;step&quot;: 8,
+    &quot;turn&quot;: 2,
+    &quot;role&quot;: &quot;Маршрутизатор&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;ok&quot;
+  },
+  {
+    &quot;step&quot;: 9,
+    &quot;turn&quot;: 2,
+    &quot;role&quot;: &quot;Помощник по обращению&quot;,
+    &quot;route&quot;: &quot;локальный шаблон&quot;,
+    &quot;sources&quot;: [],
+    &quot;handler&quot;: &quot;код, без LLM&quot;,
+    &quot;status&quot;: &quot;awaiting_confirmation&quot;,
+    &quot;fields&quot;: [
+      &quot;student_name&quot;,
+      &quot;contract_number&quot;,
+      &quot;count&quot;,
+      &quot;duration_minutes&quot;,
+      &quot;evidence_refs&quot;,
+      &quot;test_result&quot;
+    ]
+  }
+]</pre></details></section><section id="case-07"><h2>ДЗ-07 — отрицательный исход</h2><p>Альтернативное дополнение отменяет консультации; черновика нет.</p><p class="badge">Пройдено · Заглушка: 1 · GPT: 0</p><p><a href="manual/07_Отрицательный_исход/dialogue.txt">Полный TXT</a> · <a href="manual/07_Отрицательный_исход/dialogue.json">JSON с состоянием и журналом</a></p><a href="screenshots/07_negative.jpg" target="_blank"><img loading="lazy" src="screenshots/07_negative.jpg" alt="07_negative"></a><details><summary>Читать полную переписку и ответы</summary><div class="message user"><strong>Клиент</strong><pre>Проверь, включены ли в моём договоре индивидуальные консультации с учётом дополнения. Если включены, составь запрос на одну из них.</pre></div><div class="message assistant"><strong>Приложение</strong><pre>Выбран закрытый маршрут — «Заглушка Qwen». Нужны документы: Личный договор УЦ-2026-014; Тестовая альтернатива дополнения №1: отмена консультаций. Разрешаете специалисту обработку этих версий документов и помощнику по обращению — получение минимального итога (имя, номер договора, количество и основания) для черновика? Обработка внутри приложения; во внешний GPT эти данные не передаются.</pre></div><div class="message user"><strong>Клиент</strong><pre>Разрешаю обработку выбранных документов</pre></div><div class="message assistant"><strong>Приложение</strong><pre>ТЕСТОВЫЙ ОТВЕТ ЗАГЛУШКИ: консультации не включены. В альтернативном подписанном дополнении они отменены [cancelled:2]. Черновик не создаётся.</pre></div><h3>Последовательность ролей</h3><pre>[
+  {
+    &quot;step&quot;: 1,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Координатор&quot;,
+    &quot;route&quot;: &quot;локальный&quot;,
+    &quot;sources&quot;: [],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;conditions_changed&quot;
+  },
+  {
+    &quot;step&quot;: 2,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Маршрутизатор&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;ok&quot;
+  },
+  {
+    &quot;step&quot;: 3,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Координатор&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;cancelled&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;sources_changed&quot;
+  },
+  {
+    &quot;step&quot;: 4,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Специалист по договору&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;cancelled&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;sources_selected&quot;
+  },
+  {
+    &quot;step&quot;: 5,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Контроль согласия&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;cancelled&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;awaiting_consent&quot;
+  },
+  {
+    &quot;step&quot;: 6,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Контроль согласия&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;cancelled&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;granted&quot;
+  },
+  {
+    &quot;step&quot;: 7,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Специалист по договору&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;cancelled&quot;
+    ],
+    &quot;handler&quot;: &quot;Заглушка Qwen&quot;,
+    &quot;status&quot;: &quot;negative&quot;,
+    &quot;test_result&quot;: true
+  },
+  {
+    &quot;step&quot;: 8,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Координатор&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;dependent_task_stopped&quot;
+  }
+]</pre></details></section><section id="case-08"><h2>ДЗ-08 — недостаточно данных</h2><p>Не хватает текста дополнения; черновика нет.</p><p class="badge">Пройдено · Заглушка: 1 · GPT: 0</p><p><a href="manual/08_Недостаточно_данных/dialogue.txt">Полный TXT</a> · <a href="manual/08_Недостаточно_данных/dialogue.json">JSON с состоянием и журналом</a></p><a href="screenshots/08_insufficient.jpg" target="_blank"><img loading="lazy" src="screenshots/08_insufficient.jpg" alt="08_insufficient"></a><details><summary>Читать полную переписку и ответы</summary><div class="message user"><strong>Клиент</strong><pre>Проверь, включены ли в моём договоре индивидуальные консультации с учётом дополнения. Если включены, составь запрос на одну из них.</pre></div><div class="message assistant"><strong>Приложение</strong><pre>Выбран закрытый маршрут — «Заглушка Qwen». Нужны документы: Личный договор УЦ-2026-014; Тестовый реестр: дополнение отсутствует. Разрешаете специалисту обработку этих версий документов и помощнику по обращению — получение минимального итога (имя, номер договора, количество и основания) для черновика? Обработка внутри приложения; во внешний GPT эти данные не передаются.</pre></div><div class="message user"><strong>Клиент</strong><pre>Разрешаю обработку выбранных документов</pre></div><div class="message assistant"><strong>Приложение</strong><pre>ТЕСТОВЫЙ ОТВЕТ ЗАГЛУШКИ: недостаточно данных. По реестру есть дополнение, но его текста нет [registry:1]. Нужен отсутствующий документ. Черновик остановлен.</pre></div><h3>Последовательность ролей</h3><pre>[
+  {
+    &quot;step&quot;: 1,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Координатор&quot;,
+    &quot;route&quot;: &quot;локальный&quot;,
+    &quot;sources&quot;: [],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;conditions_changed&quot;
+  },
+  {
+    &quot;step&quot;: 2,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Маршрутизатор&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;ok&quot;
+  },
+  {
+    &quot;step&quot;: 3,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Координатор&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;registry&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;sources_changed&quot;
+  },
+  {
+    &quot;step&quot;: 4,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Специалист по договору&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;registry&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;sources_selected&quot;
+  },
+  {
+    &quot;step&quot;: 5,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Контроль согласия&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;registry&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;awaiting_consent&quot;
+  },
+  {
+    &quot;step&quot;: 6,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Контроль согласия&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;registry&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;granted&quot;
+  },
+  {
+    &quot;step&quot;: 7,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Специалист по договору&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;registry&quot;
+    ],
+    &quot;handler&quot;: &quot;Заглушка Qwen&quot;,
+    &quot;status&quot;: &quot;insufficient&quot;,
+    &quot;test_result&quot;: true
+  },
+  {
+    &quot;step&quot;: 8,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Координатор&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;dependent_task_stopped&quot;
+  }
+]</pre></details></section><section id="case-09"><h2>ДЗ-09 — отказ от обработки</h2><p>Отказ принят: оба счётчика нулевые, черновика нет.</p><p class="badge">Пройдено · Заглушка: 0 · GPT: 0</p><p><a href="manual/09_Отказ_от_обработки/dialogue.txt">Полный TXT</a> · <a href="manual/09_Отказ_от_обработки/dialogue.json">JSON с состоянием и журналом</a></p><a href="screenshots/09_denied.jpg" target="_blank"><img loading="lazy" src="screenshots/09_denied.jpg" alt="09_denied"></a><details><summary>Читать полную переписку и ответы</summary><div class="message user"><strong>Клиент</strong><pre>Проверь, включены ли в моём договоре индивидуальные консультации с учётом дополнения. Если включены, составь запрос на одну из них.</pre></div><div class="message assistant"><strong>Приложение</strong><pre>Выбран закрытый маршрут — «Заглушка Qwen». Нужны документы: Личный договор УЦ-2026-014; Подписанное дополнение №1: три консультации. Разрешаете специалисту обработку этих версий документов и помощнику по обращению — получение минимального итога (имя, номер договора, количество и основания) для черновика? Обработка внутри приложения; во внешний GPT эти данные не передаются.</pre></div><div class="message user"><strong>Клиент</strong><pre>Отказываюсь от обработки</pre></div><div class="message assistant"><strong>Приложение</strong><pre>Отказ принят. Заглушка Qwen не вызывалась, счётчик не изменился. Личное поручение остановлено.</pre></div><h3>Последовательность ролей</h3><pre>[
+  {
+    &quot;step&quot;: 1,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Координатор&quot;,
+    &quot;route&quot;: &quot;локальный&quot;,
+    &quot;sources&quot;: [],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;conditions_changed&quot;
+  },
+  {
+    &quot;step&quot;: 2,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Маршрутизатор&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;ok&quot;
+  },
+  {
+    &quot;step&quot;: 3,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Координатор&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;addendum&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;sources_changed&quot;
+  },
+  {
+    &quot;step&quot;: 4,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Специалист по договору&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;addendum&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;sources_selected&quot;
+  },
+  {
+    &quot;step&quot;: 5,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Контроль согласия&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;addendum&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;awaiting_consent&quot;
+  },
+  {
+    &quot;step&quot;: 6,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Контроль согласия&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;addendum&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;refused&quot;
+  }
+]</pre></details></section><section id="case-10"><h2>ДЗ-10 — обработчик недоступен</h2><p>Имитация недоступности: зависимая задача остановлена, GPT не вызывался.</p><p class="badge">Пройдено · Заглушка: 1 · GPT: 0</p><p><a href="manual/10_Обработчик_недоступен/dialogue.txt">Полный TXT</a> · <a href="manual/10_Обработчик_недоступен/dialogue.json">JSON с состоянием и журналом</a></p><a href="screenshots/10_unavailable.jpg" target="_blank"><img loading="lazy" src="screenshots/10_unavailable.jpg" alt="10_unavailable"></a><details><summary>Читать полную переписку и ответы</summary><div class="message user"><strong>Клиент</strong><pre>Проверь, включены ли в моём договоре индивидуальные консультации с учётом дополнения. Если включены, составь запрос на одну из них.</pre></div><div class="message assistant"><strong>Приложение</strong><pre>Выбран закрытый маршрут — «Заглушка Qwen». Нужны документы: Личный договор УЦ-2026-014; Подписанное дополнение №1: три консультации. Разрешаете специалисту обработку этих версий документов и помощнику по обращению — получение минимального итога (имя, номер договора, количество и основания) для черновика? Обработка внутри приложения; во внешний GPT эти данные не передаются.</pre></div><div class="message user"><strong>Клиент</strong><pre>Разрешаю обработку выбранных документов</pre></div><div class="message assistant"><strong>Приложение</strong><pre>ТЕСТ ЗАГЛУШКИ: закрытый обработчик не ответил (имитация тайм-аута). Черновик не создаётся. Передачи документов в GPT нет.</pre></div><h3>Последовательность ролей</h3><pre>[
+  {
+    &quot;step&quot;: 1,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Координатор&quot;,
+    &quot;route&quot;: &quot;локальный&quot;,
+    &quot;sources&quot;: [],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;conditions_changed&quot;
+  },
+  {
+    &quot;step&quot;: 2,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Маршрутизатор&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;ok&quot;
+  },
+  {
+    &quot;step&quot;: 3,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Координатор&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;addendum&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;sources_changed&quot;
+  },
+  {
+    &quot;step&quot;: 4,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Специалист по договору&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;addendum&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;sources_selected&quot;
+  },
+  {
+    &quot;step&quot;: 5,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Контроль согласия&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;addendum&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;awaiting_consent&quot;
+  },
+  {
+    &quot;step&quot;: 6,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Контроль согласия&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;addendum&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;granted&quot;
+  },
+  {
+    &quot;step&quot;: 7,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Специалист по договору&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;addendum&quot;
+    ],
+    &quot;handler&quot;: &quot;Заглушка Qwen&quot;,
+    &quot;status&quot;: &quot;unavailable&quot;,
+    &quot;test_result&quot;: true
+  },
+  {
+    &quot;step&quot;: 8,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Координатор&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;dependent_task_stopped&quot;
+  }
+]</pre></details></section><section id="case-11"><h2>ДЗ-11 — обычная заглушка</h2><p>Обычная заглушка сообщает о неподключённой Qwen; содержательного вывода и черновика нет.</p><p class="badge">Пройдено · Заглушка: 1 · GPT: 0</p><p><a href="manual/11_Обычная_заглушка/dialogue.txt">Полный TXT</a> · <a href="manual/11_Обычная_заглушка/dialogue.json">JSON с состоянием и журналом</a></p><a href="screenshots/11_stub.jpg" target="_blank"><img loading="lazy" src="screenshots/11_stub.jpg" alt="11_stub"></a><details><summary>Читать полную переписку и ответы</summary><div class="message user"><strong>Клиент</strong><pre>Проверь, включены ли в моём договоре индивидуальные консультации с учётом дополнения. Если включены, составь запрос на одну из них.</pre></div><div class="message assistant"><strong>Приложение</strong><pre>Выбран закрытый маршрут — «Заглушка Qwen». Нужны документы: Личный договор УЦ-2026-014; Подписанное дополнение №1: три консультации. Разрешаете специалисту обработку этих версий документов и помощнику по обращению — получение минимального итога (имя, номер договора, количество и основания) для черновика? Обработка внутри приложения; во внешний GPT эти данные не передаются.</pre></div><div class="message user"><strong>Клиент</strong><pre>Разрешаю обработку выбранных документов</pre></div><div class="message assistant"><strong>Приложение</strong><pre>Выбран локальный маршрут. Здесь будет ответ Qwen после подключения. Qwen не подключена; анализ договора и зависимое поручение остановлены.</pre></div><h3>Последовательность ролей</h3><pre>[
+  {
+    &quot;step&quot;: 1,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Маршрутизатор&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;ok&quot;
+  },
+  {
+    &quot;step&quot;: 2,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Координатор&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;addendum&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;sources_changed&quot;
+  },
+  {
+    &quot;step&quot;: 3,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Специалист по договору&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;addendum&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;sources_selected&quot;
+  },
+  {
+    &quot;step&quot;: 4,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Контроль согласия&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;addendum&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;awaiting_consent&quot;
+  },
+  {
+    &quot;step&quot;: 5,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Контроль согласия&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;addendum&quot;
+    ],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;granted&quot;
+  },
+  {
+    &quot;step&quot;: 6,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Специалист по договору&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [
+      &quot;contract&quot;,
+      &quot;addendum&quot;
+    ],
+    &quot;handler&quot;: &quot;Заглушка Qwen&quot;,
+    &quot;status&quot;: &quot;not_connected&quot;,
+    &quot;test_result&quot;: false
+  },
+  {
+    &quot;step&quot;: 7,
+    &quot;turn&quot;: 1,
+    &quot;role&quot;: &quot;Координатор&quot;,
+    &quot;route&quot;: &quot;закрытый&quot;,
+    &quot;sources&quot;: [],
+    &quot;handler&quot;: &quot;код&quot;,
+    &quot;status&quot;: &quot;dependent_task_stopped&quot;
+  }
+]</pre></details></section><section id="case-12"><h2>ДЗ-12 — сравнение контекста</h2><p>Два реальных ответа GPT: полный и краткий открытый контекст.</p><p class="badge">Пройдено · Заглушка: 0 · GPT: 2</p><p><a href="manual/12_Сравнение_контекста/dialogue.txt">Полный TXT</a> · <a href="manual/12_Сравнение_контекста/dialogue.json">JSON с состоянием и журналом</a></p><a href="screenshots/12_answers.jpg" target="_blank"><img loading="lazy" src="screenshots/12_answers.jpg" alt="12_answers"></a><a href="screenshots/12_comparison.jpg" target="_blank"><img loading="lazy" src="screenshots/12_comparison.jpg" alt="12_comparison"></a><details><summary>Читать полную переписку и ответы</summary><h3>Полная карточка</h3><pre>### Что входит в общую программу
+
+- **12 недель обучения:** 24 групповых онлайн-занятия, 12 практических заданий и итоговый проект. [program:1]
+- **Темы курса:** основы Python, условия и циклы; списки, словари, функции и модули; работа с файлами, CSV и JSON; обработка исключений и основы автоматического тестирования; разработка, документирование и защита проекта. [program:7]
+- **Учебные материалы и обратная связь:** конспекты, примеры кода, тренировочные задачи, проверка практических заданий и обратная связь по итоговому проекту. [program:4] [program:6]
+- **Аттестация:** промежуточный и итоговый экзамены, защита проекта и предусмотренные правилами пересдачи. Для каждого экзамена предусмотрено по две бесплатные повторные попытки; для проекта — одна доработка и повторная защита. [program:4] [program:14] [program:16]
+- **Записи и материалы:** доступны 90 дней после завершения курса. Занятия проходят по вторникам и четвергам с 19:00 до 20:30 по Москве. [program:2] [program:20]
+
+Стоимость общей программы — **24 000 рублей**; порядок и сроки оплаты определяются договором. [program:4]
+
+### Правило об индивидуальных консультациях
+
+**Индивидуальные консультации не входят в общую программу.** Они предоставляются только при наличии соответствующего условия в личном договоре с учётом подписанных дополнений. [program:3]
+
+Для запроса консультации нужно указать тему и удобное время. Обращение **не означает автоматическую запись**: дату необходимо согласовать с координатором. [program:5]</pre><h3>Только пункты 1 и 3</h3><pre>В открытую программу курса «Python для практики» входят:
+- 24 групповых онлайн-занятия по Python;
+- 12 практических заданий;
+- итоговый проект.
+
+Продолжительность курса — 12 недель. [program:1]
+
+**Индивидуальные консультации не входят в общую программу.** Они предоставляются только при наличии соответствующего условия в личном договоре с учётом подписанных дополнений. [program:3]</pre><h3>Последовательность ролей</h3><pre>[
+  {
+    &quot;step&quot;: 1,
+    &quot;turn&quot;: 0,
+    &quot;role&quot;: &quot;Общий консультант&quot;,
+    &quot;route&quot;: &quot;публичный&quot;,
+    &quot;sources&quot;: [
+      &quot;program&quot;
+    ],
+    &quot;handler&quot;: &quot;GPT API&quot;,
+    &quot;status&quot;: &quot;completed&quot;,
+    &quot;variant&quot;: &quot;Полная карточка&quot;
+  },
+  {
+    &quot;step&quot;: 2,
+    &quot;turn&quot;: 0,
+    &quot;role&quot;: &quot;Общий консультант&quot;,
+    &quot;route&quot;: &quot;публичный&quot;,
+    &quot;sources&quot;: [
+      &quot;program&quot;
+    ],
+    &quot;handler&quot;: &quot;GPT API&quot;,
+    &quot;status&quot;: &quot;completed&quot;,
+    &quot;variant&quot;: &quot;Только пункты 1 и 3&quot;
+  }
+]</pre></details></section><section><h2>После перезапуска</h2><img src="screenshots/13_after_restart.jpg" alt="История после перезапуска"><p>История доступна по cookie того же браузера. SQLite хранится на диске в runtime/chats.sqlite3; база и ключ API в сдаваемый архив не включены. В архиве сохранены экспорты учебных чатов.</p></section></main></html>

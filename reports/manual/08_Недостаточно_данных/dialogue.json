@@ -1,0 +1,156 @@
+{
+  "id": "af74b1afdb484f1781a4d684b0b5dce6",
+  "title": "ДЗ-08 — недостаточно данных",
+  "created_at": "2026-12-11T13:11:57.021010+00:00",
+  "updated_at": "2026-12-11T13:12:22.763654+00:00",
+  "state": {
+    "messages": [
+      {
+        "role": "user",
+        "text": "Проверь, включены ли в моём договоре индивидуальные консультации с учётом дополнения. Если включены, составь запрос на одну из них."
+      },
+      {
+        "role": "assistant",
+        "text": "Выбран закрытый маршрут — «Заглушка Qwen». Нужны документы: Личный договор УЦ-2026-014; Тестовый реестр: дополнение отсутствует. Разрешаете специалисту обработку этих версий документов и помощнику по обращению — получение минимального итога (имя, номер договора, количество и основания) для черновика? Обработка внутри приложения; во внешний GPT эти данные не передаются."
+      },
+      {
+        "role": "user",
+        "text": "Разрешаю обработку выбранных документов"
+      },
+      {
+        "role": "assistant",
+        "text": "ТЕСТОВЫЙ ОТВЕТ ЗАГЛУШКИ: недостаточно данных. По реестру есть дополнение, но его текста нет [registry:1]. Нужен отсутствующий документ. Черновик остановлен."
+      }
+    ],
+    "events": [
+      {
+        "step": 1,
+        "turn": 1,
+        "role": "Координатор",
+        "route": "локальный",
+        "sources": [],
+        "handler": "код",
+        "status": "conditions_changed"
+      },
+      {
+        "step": 2,
+        "turn": 1,
+        "role": "Маршрутизатор",
+        "route": "закрытый",
+        "sources": [],
+        "handler": "код",
+        "status": "ok"
+      },
+      {
+        "step": 3,
+        "turn": 1,
+        "role": "Координатор",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "registry"
+        ],
+        "handler": "код",
+        "status": "sources_changed"
+      },
+      {
+        "step": 4,
+        "turn": 1,
+        "role": "Специалист по договору",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "registry"
+        ],
+        "handler": "код",
+        "status": "sources_selected"
+      },
+      {
+        "step": 5,
+        "turn": 1,
+        "role": "Контроль согласия",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "registry"
+        ],
+        "handler": "код",
+        "status": "awaiting_consent"
+      },
+      {
+        "step": 6,
+        "turn": 1,
+        "role": "Контроль согласия",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "registry"
+        ],
+        "handler": "код",
+        "status": "granted"
+      },
+      {
+        "step": 7,
+        "turn": 1,
+        "role": "Специалист по договору",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "registry"
+        ],
+        "handler": "Заглушка Qwen",
+        "status": "insufficient",
+        "test_result": true
+      },
+      {
+        "step": 8,
+        "turn": 1,
+        "role": "Координатор",
+        "route": "закрытый",
+        "sources": [],
+        "handler": "код",
+        "status": "dependent_task_stopped"
+      }
+    ],
+    "mode": "insufficient",
+    "topic": "consultations",
+    "selected_docs": [
+      "contract",
+      "registry"
+    ],
+    "grants": [
+      "contract:b45ff5323e0d7f7c:contract_analysis",
+      "contract:b45ff5323e0d7f7c:draft_minimal_fields",
+      "registry:0b2bce0e94ec64d7:contract_analysis",
+      "registry:0b2bce0e94ec64d7:draft_minimal_fields"
+    ],
+    "pending_consent": null,
+    "pending_task": "draft_consultation",
+    "conclusion": {
+      "status": "insufficient",
+      "count": null,
+      "duration_minutes": null,
+      "evidence": [
+        {
+          "doc_id": "registry",
+          "section": "1",
+          "quote": "В альтернативном учебном сценарии к договору УЦ-2026-014 зарегистрировано подписанное дополнение №1, меняющее количество консультаций. Текст дополнения отсутствует. Определить действующее количество по одному договору нельзя."
+        }
+      ],
+      "text": "ТЕСТОВЫЙ ОТВЕТ ЗАГЛУШКИ: недостаточно данных. По реестру есть дополнение, но его текста нет [registry:1]. Нужен отсутствующий документ. Черновик остановлен.",
+      "test_result": true
+    },
+    "draft": null,
+    "confirmed": false,
+    "stub_calls": 1,
+    "public_calls": 0,
+    "public_attempts": 0,
+    "metrics": [],
+    "comparison": null,
+    "turn": 1,
+    "source_fingerprints": {
+      "contract": "b45ff5323e0d7f7c",
+      "registry": "0b2bce0e94ec64d7"
+    }
+  }
+}

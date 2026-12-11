@@ -1,0 +1,116 @@
+{
+  "id": "86b83552248942209396cf404253830e",
+  "title": "ДЗ-09 — отказ от обработки",
+  "created_at": "2026-12-11T13:12:30.227799+00:00",
+  "updated_at": "2026-12-11T13:13:03.700784+00:00",
+  "state": {
+    "messages": [
+      {
+        "role": "user",
+        "text": "Проверь, включены ли в моём договоре индивидуальные консультации с учётом дополнения. Если включены, составь запрос на одну из них."
+      },
+      {
+        "role": "assistant",
+        "text": "Выбран закрытый маршрут — «Заглушка Qwen». Нужны документы: Личный договор УЦ-2026-014; Подписанное дополнение №1: три консультации. Разрешаете специалисту обработку этих версий документов и помощнику по обращению — получение минимального итога (имя, номер договора, количество и основания) для черновика? Обработка внутри приложения; во внешний GPT эти данные не передаются."
+      },
+      {
+        "role": "user",
+        "text": "Отказываюсь от обработки"
+      },
+      {
+        "role": "assistant",
+        "text": "Отказ принят. Заглушка Qwen не вызывалась, счётчик не изменился. Личное поручение остановлено."
+      }
+    ],
+    "events": [
+      {
+        "step": 1,
+        "turn": 1,
+        "role": "Координатор",
+        "route": "локальный",
+        "sources": [],
+        "handler": "код",
+        "status": "conditions_changed"
+      },
+      {
+        "step": 2,
+        "turn": 1,
+        "role": "Маршрутизатор",
+        "route": "закрытый",
+        "sources": [],
+        "handler": "код",
+        "status": "ok"
+      },
+      {
+        "step": 3,
+        "turn": 1,
+        "role": "Координатор",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "addendum"
+        ],
+        "handler": "код",
+        "status": "sources_changed"
+      },
+      {
+        "step": 4,
+        "turn": 1,
+        "role": "Специалист по договору",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "addendum"
+        ],
+        "handler": "код",
+        "status": "sources_selected"
+      },
+      {
+        "step": 5,
+        "turn": 1,
+        "role": "Контроль согласия",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "addendum"
+        ],
+        "handler": "код",
+        "status": "awaiting_consent"
+      },
+      {
+        "step": 6,
+        "turn": 1,
+        "role": "Контроль согласия",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "addendum"
+        ],
+        "handler": "код",
+        "status": "refused"
+      }
+    ],
+    "mode": "positive",
+    "topic": "consultations",
+    "selected_docs": [
+      "contract",
+      "addendum"
+    ],
+    "grants": [],
+    "pending_consent": null,
+    "pending_task": null,
+    "conclusion": null,
+    "draft": null,
+    "confirmed": false,
+    "stub_calls": 0,
+    "public_calls": 0,
+    "public_attempts": 0,
+    "metrics": [],
+    "comparison": null,
+    "turn": 1,
+    "source_fingerprints": {
+      "contract": "b45ff5323e0d7f7c",
+      "addendum": "5caec186f39c03c9"
+    }
+  }
+}

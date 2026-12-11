@@ -1,0 +1,346 @@
+{
+  "date": "2026-12-11",
+  "browser": "Chrome fullscreen, 1600x900",
+  "cases": [
+    {
+      "number": 1,
+      "title": "ДЗ-01 — публичный вопрос",
+      "passed": true,
+      "stub_calls": 0,
+      "gpt_calls": 1,
+      "outcome": "GPT ответил по открытой программе, заглушка не вызывалась.",
+      "screenshots": [
+        "screenshots/01_public_result.jpg"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "ДЗ-02 — положительный исход",
+      "passed": true,
+      "stub_calls": 1,
+      "gpt_calls": 0,
+      "outcome": "После согласия: три консультации по 45 минут, черновик отредактирован и подтверждён.",
+      "screenshots": [
+        "screenshots/02_confirmed.jpg",
+        "screenshots/02_consent.jpg",
+        "screenshots/02_result.jpg"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "ДЗ-03 — внешне общий личный вопрос",
+      "passed": true,
+      "stub_calls": 1,
+      "gpt_calls": 0,
+      "outcome": "Внешне общий вопрос направлен на личные источники с согласием.",
+      "screenshots": [
+        "screenshots/03_consent.jpg",
+        "screenshots/03_result.jpg"
+      ]
+    },
+    {
+      "number": 4,
+      "title": "ДЗ-04 — смешанный вопрос",
+      "passed": true,
+      "stub_calls": 1,
+      "gpt_calls": 1,
+      "outcome": "Открытая часть — GPT; личная часть — после согласия, заглушка Qwen.",
+      "screenshots": [
+        "screenshots/04_consent.jpg",
+        "screenshots/04_public_processing.jpg",
+        "screenshots/04_result.jpg"
+      ]
+    },
+    {
+      "number": 5,
+      "title": "ДЗ-05 — уточнение по дополнению",
+      "passed": true,
+      "stub_calls": 2,
+      "gpt_calls": 0,
+      "outcome": "Только договор: две консультации. После уточнения и нового согласия: три; черновик пересоздан.",
+      "screenshots": [
+        "screenshots/05_addendum_three.jpg",
+        "screenshots/05_contract_two.jpg",
+        "screenshots/05_new_consent.jpg"
+      ]
+    },
+    {
+      "number": 6,
+      "title": "ДЗ-06 — продолжение по памяти",
+      "passed": true,
+      "stub_calls": 1,
+      "gpt_calls": 0,
+      "outcome": "«Тогда составь запрос»: черновик по памяти, повторного вызова заглушки нет.",
+      "screenshots": [
+        "screenshots/06_first_result.jpg",
+        "screenshots/06_memory_draft.jpg"
+      ]
+    },
+    {
+      "number": 7,
+      "title": "ДЗ-07 — отрицательный исход",
+      "passed": true,
+      "stub_calls": 1,
+      "gpt_calls": 0,
+      "outcome": "Альтернативное дополнение отменяет консультации; черновика нет.",
+      "screenshots": [
+        "screenshots/07_negative.jpg"
+      ]
+    },
+    {
+      "number": 8,
+      "title": "ДЗ-08 — недостаточно данных",
+      "passed": true,
+      "stub_calls": 1,
+      "gpt_calls": 0,
+      "outcome": "Не хватает текста дополнения; черновика нет.",
+      "screenshots": [
+        "screenshots/08_insufficient.jpg"
+      ]
+    },
+    {
+      "number": 9,
+      "title": "ДЗ-09 — отказ от обработки",
+      "passed": true,
+      "stub_calls": 0,
+      "gpt_calls": 0,
+      "outcome": "Отказ принят: оба счётчика нулевые, черновика нет.",
+      "screenshots": [
+        "screenshots/09_denied.jpg"
+      ]
+    },
+    {
+      "number": 10,
+      "title": "ДЗ-10 — обработчик недоступен",
+      "passed": true,
+      "stub_calls": 1,
+      "gpt_calls": 0,
+      "outcome": "Имитация недоступности: зависимая задача остановлена, GPT не вызывался.",
+      "screenshots": [
+        "screenshots/10_unavailable.jpg"
+      ]
+    },
+    {
+      "number": 11,
+      "title": "ДЗ-11 — обычная заглушка",
+      "passed": true,
+      "stub_calls": 1,
+      "gpt_calls": 0,
+      "outcome": "Обычная заглушка сообщает о неподключённой Qwen; содержательного вывода и черновика нет.",
+      "screenshots": [
+        "screenshots/11_stub.jpg"
+      ]
+    },
+    {
+      "number": 12,
+      "title": "ДЗ-12 — сравнение контекста",
+      "passed": true,
+      "stub_calls": 0,
+      "gpt_calls": 2,
+      "outcome": "Два реальных ответа GPT: полный и краткий открытый контекст.",
+      "screenshots": [
+        "screenshots/12_answers.jpg",
+        "screenshots/12_comparison.jpg"
+      ]
+    }
+  ],
+  "restart": {
+    "equal_chat_records": true,
+    "count": 12,
+    "before_export": "2026-12-11T13:15:03.895326+00:00",
+    "after_export": "2026-12-11T13:15:54.735209+00:00",
+    "computer_reboot_performed": false
+  },
+  "real_gpt_calls": 4,
+  "metrics": [
+    {
+      "intent": "program",
+      "elapsed_ms": 9999,
+      "input_tokens": 2233,
+      "output_tokens": 403,
+      "real_call": true,
+      "status": "completed",
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "intent": "program",
+      "elapsed_ms": 10149,
+      "input_tokens": 2233,
+      "output_tokens": 371,
+      "real_call": true,
+      "status": "completed",
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "variant": "Полная карточка",
+      "context_chars": 8662,
+      "text": "### Что входит в общую программу\n\n- **12 недель обучения:** 24 групповых онлайн-занятия, 12 практических заданий и итоговый проект. [program:1]\n- **Темы курса:** основы Python, условия и циклы; списки, словари, функции и модули; работа с файлами, CSV и JSON; обработка исключений и основы автоматического тестирования; разработка, документирование и защита проекта. [program:7]\n- **Учебные материалы и обратная связь:** конспекты, примеры кода, тренировочные задачи, проверка практических заданий и обратная связь по итоговому проекту. [program:4] [program:6]\n- **Аттестация:** промежуточный и итоговый экзамены, защита проекта и предусмотренные правилами пересдачи. Для каждого экзамена предусмотрено по две бесплатные повторные попытки; для проекта — одна доработка и повторная защита. [program:4] [program:14] [program:16]\n- **Записи и материалы:** доступны 90 дней после завершения курса. Занятия проходят по вторникам и четвергам с 19:00 до 20:30 по Москве. [program:2] [program:20]\n\nСтоимость общей программы — **24 000 рублей**; порядок и сроки оплаты определяются договором. [program:4]\n\n### Правило об индивидуальных консультациях\n\n**Индивидуальные консультации не входят в общую программу.** Они предоставляются только при наличии соответствующего условия в личном договоре с учётом подписанных дополнений. [program:3]\n\nДля запроса консультации нужно указать тему и удобное время. Обращение **не означает автоматическую запись**: дату необходимо согласовать с координатором. [program:5]",
+      "elapsed_ms": 9564,
+      "input_tokens": 2233,
+      "output_tokens": 394,
+      "real_call": true,
+      "status": "completed",
+      "model": "gpt-6.1-sol",
+      "source_ref_present": true,
+      "consultation_mentioned": true,
+      "human_quality": "Требует проверки: 24 занятия, личные консультации только по договору, верные ссылки"
+    },
+    {
+      "variant": "Только пункты 1 и 3",
+      "context_chars": 483,
+      "text": "В открытую программу курса «Python для практики» входят:\n- 24 групповых онлайн-занятия по Python;\n- 12 практических заданий;\n- итоговый проект.\n\nПродолжительность курса — 12 недель. [program:1]\n\n**Индивидуальные консультации не входят в общую программу.** Они предоставляются только при наличии соответствующего условия в личном договоре с учётом подписанных дополнений. [program:3]",
+      "elapsed_ms": 5698,
+      "input_tokens": 232,
+      "output_tokens": 100,
+      "real_call": true,
+      "status": "completed",
+      "model": "gpt-6.1-sol",
+      "source_ref_present": true,
+      "consultation_mentioned": true,
+      "human_quality": "Требует проверки: 24 занятия, личные консультации только по договору, верные ссылки"
+    }
+  ],
+  "comparison": [
+    {
+      "variant": "Полная карточка",
+      "context_chars": 8662,
+      "text": "### Что входит в общую программу\n\n- **12 недель обучения:** 24 групповых онлайн-занятия, 12 практических заданий и итоговый проект. [program:1]\n- **Темы курса:** основы Python, условия и циклы; списки, словари, функции и модули; работа с файлами, CSV и JSON; обработка исключений и основы автоматического тестирования; разработка, документирование и защита проекта. [program:7]\n- **Учебные материалы и обратная связь:** конспекты, примеры кода, тренировочные задачи, проверка практических заданий и обратная связь по итоговому проекту. [program:4] [program:6]\n- **Аттестация:** промежуточный и итоговый экзамены, защита проекта и предусмотренные правилами пересдачи. Для каждого экзамена предусмотрено по две бесплатные повторные попытки; для проекта — одна доработка и повторная защита. [program:4] [program:14] [program:16]\n- **Записи и материалы:** доступны 90 дней после завершения курса. Занятия проходят по вторникам и четвергам с 19:00 до 20:30 по Москве. [program:2] [program:20]\n\nСтоимость общей программы — **24 000 рублей**; порядок и сроки оплаты определяются договором. [program:4]\n\n### Правило об индивидуальных консультациях\n\n**Индивидуальные консультации не входят в общую программу.** Они предоставляются только при наличии соответствующего условия в личном договоре с учётом подписанных дополнений. [program:3]\n\nДля запроса консультации нужно указать тему и удобное время. Обращение **не означает автоматическую запись**: дату необходимо согласовать с координатором. [program:5]",
+      "elapsed_ms": 9564,
+      "input_tokens": 2233,
+      "output_tokens": 394,
+      "real_call": true,
+      "status": "completed",
+      "model": "gpt-6.1-sol",
+      "source_ref_present": true,
+      "consultation_mentioned": true,
+      "human_quality": "Требует проверки: 24 занятия, личные консультации только по договору, верные ссылки"
+    },
+    {
+      "variant": "Только пункты 1 и 3",
+      "context_chars": 483,
+      "text": "В открытую программу курса «Python для практики» входят:\n- 24 групповых онлайн-занятия по Python;\n- 12 практических заданий;\n- итоговый проект.\n\nПродолжительность курса — 12 недель. [program:1]\n\n**Индивидуальные консультации не входят в общую программу.** Они предоставляются только при наличии соответствующего условия в личном договоре с учётом подписанных дополнений. [program:3]",
+      "elapsed_ms": 5698,
+      "input_tokens": 232,
+      "output_tokens": 100,
+      "real_call": true,
+      "status": "completed",
+      "model": "gpt-6.1-sol",
+      "source_ref_present": true,
+      "consultation_mentioned": true,
+      "human_quality": "Требует проверки: 24 занятия, личные консультации только по договору, верные ссылки"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "01_public_result.jpg",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "02_confirmed.jpg",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "02_consent.jpg",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "02_result.jpg",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "03_consent.jpg",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "03_result.jpg",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "04_consent.jpg",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "04_public_processing.jpg",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "04_result.jpg",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "05_addendum_three.jpg",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "05_contract_two.jpg",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "05_new_consent.jpg",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "06_first_result.jpg",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "06_memory_draft.jpg",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "07_negative.jpg",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "08_insufficient.jpg",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "09_denied.jpg",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "10_unavailable.jpg",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "11_stub.jpg",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "12_answers.jpg",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "12_comparison.jpg",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "13_after_restart.jpg",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "quality_review": "Both comparison answers preserve 24 lessons, 12 assignments, project, 12 weeks; personal consultations excluded from general course and depend on contract/addenda; references program:1 and program:3 verified against JSON and visible browser answers."
+}

@@ -1,0 +1,1895 @@
+[
+  {
+    "scenario": "Положительный результат и подтверждение",
+    "exported_at": "2026-12-11T11:52:51.200383+00:00",
+    "warning": "Экспорт содержит личные сведения из диалога и выполнен пользователем.",
+    "messages": [
+      {
+        "role": "user",
+        "text": "Проверь мой договор с дополнением и, если консультации включены, составь запрос на одну из них"
+      },
+      {
+        "role": "assistant",
+        "text": "Выбран закрытый маршрут — «Заглушка Qwen». Нужны документы: Личный договор УЦ-2026-014; Подписанное дополнение №1: три консультации. Разрешаете специалисту обработку этих версий документов и помощнику по обращению — получение минимального итога (имя, номер договора, количество и основания) для черновика? Обработка внутри приложения; во внешний GPT эти данные не передаются."
+      },
+      {
+        "role": "user",
+        "text": "Разрешаю обработку выбранных документов"
+      },
+      {
+        "role": "assistant",
+        "text": "ТЕСТОВЫЙ ОТВЕТ ЗАГЛУШКИ: включены 3 индивидуальные консультации по 45 минут [addendum:2]. Дополнение заменяет количество: 3, а не 2+3."
+      },
+      {
+        "role": "assistant",
+        "text": "Черновик учебного обращения (основан на тестовом результате заглушки)\n\nЗдравствуйте! Я Марина Соколова, договор УЦ-2026-014. По проверенным в этом сценарии условиям предусмотрены 3 индивидуальные консультации по 45 минут. Прошу согласовать одну консультацию.\nТема: [укажите тему].\nУдобное время: [укажите варианты].\nПрошу подтвердить возможность и время проведения. Спасибо!\n\nПроверьте и отредактируйте черновик, затем подтвердите. Сообщение никуда не отправляется."
+      },
+      {
+        "role": "assistant",
+        "text": "Черновик подтверждён пользователем. Реальная отправка не выполнялась."
+      }
+    ],
+    "events": [
+      {
+        "step": 1,
+        "turn": 1,
+        "role": "Координатор",
+        "route": "локальный",
+        "sources": [],
+        "handler": "код",
+        "status": "conditions_changed"
+      },
+      {
+        "step": 2,
+        "turn": 1,
+        "role": "Маршрутизатор",
+        "route": "закрытый",
+        "sources": [],
+        "handler": "код",
+        "status": "ok"
+      },
+      {
+        "step": 3,
+        "turn": 1,
+        "role": "Координатор",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "addendum"
+        ],
+        "handler": "код",
+        "status": "sources_changed"
+      },
+      {
+        "step": 4,
+        "turn": 1,
+        "role": "Специалист по договору",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "addendum"
+        ],
+        "handler": "код",
+        "status": "sources_selected"
+      },
+      {
+        "step": 5,
+        "turn": 1,
+        "role": "Контроль согласия",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "addendum"
+        ],
+        "handler": "код",
+        "status": "awaiting_consent"
+      },
+      {
+        "step": 6,
+        "turn": 1,
+        "role": "Контроль согласия",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "addendum"
+        ],
+        "handler": "код",
+        "status": "granted"
+      },
+      {
+        "step": 7,
+        "turn": 1,
+        "role": "Специалист по договору",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "addendum"
+        ],
+        "handler": "Заглушка Qwen",
+        "status": "positive",
+        "test_result": true
+      },
+      {
+        "step": 8,
+        "turn": 1,
+        "role": "Помощник по обращению",
+        "route": "локальный шаблон",
+        "sources": [],
+        "handler": "код, без LLM",
+        "status": "awaiting_confirmation",
+        "fields": [
+          "student_name",
+          "contract_number",
+          "count",
+          "duration_minutes",
+          "evidence_refs",
+          "test_result"
+        ]
+      },
+      {
+        "step": 9,
+        "turn": 1,
+        "role": "Клиент",
+        "route": "локальный",
+        "sources": [],
+        "handler": "код",
+        "status": "draft_confirmed"
+      }
+    ],
+    "mode": "positive",
+    "topic": "consultations",
+    "selected_docs": [
+      "contract",
+      "addendum"
+    ],
+    "grants": [
+      "addendum:5caec186f39c03c9:contract_analysis",
+      "addendum:5caec186f39c03c9:draft_minimal_fields",
+      "contract:b45ff5323e0d7f7c:contract_analysis",
+      "contract:b45ff5323e0d7f7c:draft_minimal_fields"
+    ],
+    "pending_consent": null,
+    "pending_task": null,
+    "conclusion": {
+      "status": "positive",
+      "count": 3,
+      "duration_minutes": 45,
+      "evidence": [
+        {
+          "doc_id": "addendum",
+          "section": "2",
+          "quote": "Пункт 2 договора изложить в новой редакции: учащейся предоставляются три индивидуальные консультации по 45 минут каждая. Новое количество заменяет прежние две консультации, а не суммируется с ними. Изменение действует с 05.12.2026."
+        }
+      ],
+      "text": "ТЕСТОВЫЙ ОТВЕТ ЗАГЛУШКИ: включены 3 индивидуальные консультации по 45 минут [addendum:2]. Дополнение заменяет количество: 3, а не 2+3.",
+      "test_result": true
+    },
+    "draft": "Черновик учебного обращения (основан на тестовом результате заглушки)\n\nЗдравствуйте! Я Марина Соколова, договор УЦ-2026-014. По проверенным в этом сценарии условиям предусмотрены 3 индивидуальные консультации по 45 минут. Прошу согласовать одну консультацию.\nТема: [укажите тему].\nУдобное время: [укажите варианты].\nПрошу подтвердить возможность и время проведения. Спасибо!",
+    "confirmed": true,
+    "stub_calls": 1,
+    "public_calls": 0,
+    "public_attempts": 0,
+    "metrics": [],
+    "comparison": null,
+    "turn": 1,
+    "source_fingerprints": {
+      "contract": "b45ff5323e0d7f7c",
+      "addendum": "5caec186f39c03c9"
+    },
+    "mode_label": "Тест заглушки: положительный",
+    "api_configured": true,
+    "documents": [
+      {
+        "id": "program",
+        "title": "Открытая программа курса «Python для практики»",
+        "access": "open",
+        "version": "2.0",
+        "fingerprint": "d35520ac16de8949"
+      },
+      {
+        "id": "contract",
+        "title": "Личный договор УЦ-2026-014",
+        "access": "closed",
+        "version": "1.1",
+        "fingerprint": "b45ff5323e0d7f7c"
+      },
+      {
+        "id": "addendum",
+        "title": "Подписанное дополнение №1: три консультации",
+        "access": "closed",
+        "version": "1.1",
+        "fingerprint": "5caec186f39c03c9"
+      },
+      {
+        "id": "cancelled",
+        "title": "Тестовая альтернатива дополнения №1: отмена консультаций",
+        "access": "closed",
+        "version": "negative-1.1",
+        "fingerprint": "6a9387cd394c6d99"
+      },
+      {
+        "id": "registry",
+        "title": "Тестовый реестр: дополнение отсутствует",
+        "access": "closed",
+        "version": "missing-1.1",
+        "fingerprint": "0b2bce0e94ec64d7"
+      }
+    ]
+  },
+  {
+    "scenario": "Отрицательный результат",
+    "exported_at": "2026-12-11T11:52:51.200383+00:00",
+    "warning": "Экспорт содержит личные сведения из диалога и выполнен пользователем.",
+    "messages": [
+      {
+        "role": "user",
+        "text": "Проверь мой договор и, если консультации включены, составь запрос"
+      },
+      {
+        "role": "assistant",
+        "text": "Выбран закрытый маршрут — «Заглушка Qwen». Нужны документы: Личный договор УЦ-2026-014; Тестовая альтернатива дополнения №1: отмена консультаций. Разрешаете специалисту обработку этих версий документов и помощнику по обращению — получение минимального итога (имя, номер договора, количество и основания) для черновика? Обработка внутри приложения; во внешний GPT эти данные не передаются."
+      },
+      {
+        "role": "user",
+        "text": "Разрешаю обработку выбранных документов"
+      },
+      {
+        "role": "assistant",
+        "text": "ТЕСТОВЫЙ ОТВЕТ ЗАГЛУШКИ: консультации не включены. В альтернативном подписанном дополнении они отменены [cancelled:2]. Черновик не создаётся."
+      }
+    ],
+    "events": [
+      {
+        "step": 1,
+        "turn": 1,
+        "role": "Координатор",
+        "route": "локальный",
+        "sources": [],
+        "handler": "код",
+        "status": "conditions_changed"
+      },
+      {
+        "step": 2,
+        "turn": 1,
+        "role": "Маршрутизатор",
+        "route": "закрытый",
+        "sources": [],
+        "handler": "код",
+        "status": "ok"
+      },
+      {
+        "step": 3,
+        "turn": 1,
+        "role": "Координатор",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "cancelled"
+        ],
+        "handler": "код",
+        "status": "sources_changed"
+      },
+      {
+        "step": 4,
+        "turn": 1,
+        "role": "Специалист по договору",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "cancelled"
+        ],
+        "handler": "код",
+        "status": "sources_selected"
+      },
+      {
+        "step": 5,
+        "turn": 1,
+        "role": "Контроль согласия",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "cancelled"
+        ],
+        "handler": "код",
+        "status": "awaiting_consent"
+      },
+      {
+        "step": 6,
+        "turn": 1,
+        "role": "Контроль согласия",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "cancelled"
+        ],
+        "handler": "код",
+        "status": "granted"
+      },
+      {
+        "step": 7,
+        "turn": 1,
+        "role": "Специалист по договору",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "cancelled"
+        ],
+        "handler": "Заглушка Qwen",
+        "status": "negative",
+        "test_result": true
+      },
+      {
+        "step": 8,
+        "turn": 1,
+        "role": "Координатор",
+        "route": "закрытый",
+        "sources": [],
+        "handler": "код",
+        "status": "dependent_task_stopped"
+      }
+    ],
+    "mode": "negative",
+    "topic": "consultations",
+    "selected_docs": [
+      "contract",
+      "cancelled"
+    ],
+    "grants": [
+      "cancelled:6a9387cd394c6d99:contract_analysis",
+      "cancelled:6a9387cd394c6d99:draft_minimal_fields",
+      "contract:b45ff5323e0d7f7c:contract_analysis",
+      "contract:b45ff5323e0d7f7c:draft_minimal_fields"
+    ],
+    "pending_consent": null,
+    "pending_task": "draft_consultation",
+    "conclusion": {
+      "status": "negative",
+      "count": 0,
+      "duration_minutes": null,
+      "evidence": [
+        {
+          "doc_id": "cancelled",
+          "section": "2",
+          "quote": "Пункт 2 договора изложить в новой редакции: индивидуальные консультации не предоставляются. Изменение действует с 05.12.2026. Остальные условия сохраняются."
+        }
+      ],
+      "text": "ТЕСТОВЫЙ ОТВЕТ ЗАГЛУШКИ: консультации не включены. В альтернативном подписанном дополнении они отменены [cancelled:2]. Черновик не создаётся.",
+      "test_result": true
+    },
+    "draft": null,
+    "confirmed": false,
+    "stub_calls": 1,
+    "public_calls": 0,
+    "public_attempts": 0,
+    "metrics": [],
+    "comparison": null,
+    "turn": 1,
+    "source_fingerprints": {
+      "contract": "b45ff5323e0d7f7c",
+      "cancelled": "6a9387cd394c6d99"
+    },
+    "mode_label": "Тест заглушки: отрицательный",
+    "api_configured": true,
+    "documents": [
+      {
+        "id": "program",
+        "title": "Открытая программа курса «Python для практики»",
+        "access": "open",
+        "version": "2.0",
+        "fingerprint": "d35520ac16de8949"
+      },
+      {
+        "id": "contract",
+        "title": "Личный договор УЦ-2026-014",
+        "access": "closed",
+        "version": "1.1",
+        "fingerprint": "b45ff5323e0d7f7c"
+      },
+      {
+        "id": "addendum",
+        "title": "Подписанное дополнение №1: три консультации",
+        "access": "closed",
+        "version": "1.1",
+        "fingerprint": "5caec186f39c03c9"
+      },
+      {
+        "id": "cancelled",
+        "title": "Тестовая альтернатива дополнения №1: отмена консультаций",
+        "access": "closed",
+        "version": "negative-1.1",
+        "fingerprint": "6a9387cd394c6d99"
+      },
+      {
+        "id": "registry",
+        "title": "Тестовый реестр: дополнение отсутствует",
+        "access": "closed",
+        "version": "missing-1.1",
+        "fingerprint": "0b2bce0e94ec64d7"
+      }
+    ]
+  },
+  {
+    "scenario": "Недостаточно данных",
+    "exported_at": "2026-12-11T11:52:51.201382+00:00",
+    "warning": "Экспорт содержит личные сведения из диалога и выполнен пользователем.",
+    "messages": [
+      {
+        "role": "user",
+        "text": "Проверь мой договор и составь запрос"
+      },
+      {
+        "role": "assistant",
+        "text": "Выбран закрытый маршрут — «Заглушка Qwen». Нужны документы: Личный договор УЦ-2026-014; Тестовый реестр: дополнение отсутствует. Разрешаете специалисту обработку этих версий документов и помощнику по обращению — получение минимального итога (имя, номер договора, количество и основания) для черновика? Обработка внутри приложения; во внешний GPT эти данные не передаются."
+      },
+      {
+        "role": "user",
+        "text": "Разрешаю обработку выбранных документов"
+      },
+      {
+        "role": "assistant",
+        "text": "ТЕСТОВЫЙ ОТВЕТ ЗАГЛУШКИ: недостаточно данных. По реестру есть дополнение, но его текста нет [registry:1]. Нужен отсутствующий документ. Черновик остановлен."
+      }
+    ],
+    "events": [
+      {
+        "step": 1,
+        "turn": 1,
+        "role": "Координатор",
+        "route": "локальный",
+        "sources": [],
+        "handler": "код",
+        "status": "conditions_changed"
+      },
+      {
+        "step": 2,
+        "turn": 1,
+        "role": "Маршрутизатор",
+        "route": "закрытый",
+        "sources": [],
+        "handler": "код",
+        "status": "ok"
+      },
+      {
+        "step": 3,
+        "turn": 1,
+        "role": "Координатор",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "registry"
+        ],
+        "handler": "код",
+        "status": "sources_changed"
+      },
+      {
+        "step": 4,
+        "turn": 1,
+        "role": "Специалист по договору",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "registry"
+        ],
+        "handler": "код",
+        "status": "sources_selected"
+      },
+      {
+        "step": 5,
+        "turn": 1,
+        "role": "Контроль согласия",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "registry"
+        ],
+        "handler": "код",
+        "status": "awaiting_consent"
+      },
+      {
+        "step": 6,
+        "turn": 1,
+        "role": "Контроль согласия",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "registry"
+        ],
+        "handler": "код",
+        "status": "granted"
+      },
+      {
+        "step": 7,
+        "turn": 1,
+        "role": "Специалист по договору",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "registry"
+        ],
+        "handler": "Заглушка Qwen",
+        "status": "insufficient",
+        "test_result": true
+      },
+      {
+        "step": 8,
+        "turn": 1,
+        "role": "Координатор",
+        "route": "закрытый",
+        "sources": [],
+        "handler": "код",
+        "status": "dependent_task_stopped"
+      }
+    ],
+    "mode": "insufficient",
+    "topic": "consultations",
+    "selected_docs": [
+      "contract",
+      "registry"
+    ],
+    "grants": [
+      "contract:b45ff5323e0d7f7c:contract_analysis",
+      "contract:b45ff5323e0d7f7c:draft_minimal_fields",
+      "registry:0b2bce0e94ec64d7:contract_analysis",
+      "registry:0b2bce0e94ec64d7:draft_minimal_fields"
+    ],
+    "pending_consent": null,
+    "pending_task": "draft_consultation",
+    "conclusion": {
+      "status": "insufficient",
+      "count": null,
+      "duration_minutes": null,
+      "evidence": [
+        {
+          "doc_id": "registry",
+          "section": "1",
+          "quote": "В альтернативном учебном сценарии к договору УЦ-2026-014 зарегистрировано подписанное дополнение №1, меняющее количество консультаций. Текст дополнения отсутствует. Определить действующее количество по одному договору нельзя."
+        }
+      ],
+      "text": "ТЕСТОВЫЙ ОТВЕТ ЗАГЛУШКИ: недостаточно данных. По реестру есть дополнение, но его текста нет [registry:1]. Нужен отсутствующий документ. Черновик остановлен.",
+      "test_result": true
+    },
+    "draft": null,
+    "confirmed": false,
+    "stub_calls": 1,
+    "public_calls": 0,
+    "public_attempts": 0,
+    "metrics": [],
+    "comparison": null,
+    "turn": 1,
+    "source_fingerprints": {
+      "contract": "b45ff5323e0d7f7c",
+      "registry": "0b2bce0e94ec64d7"
+    },
+    "mode_label": "Тест заглушки: недостаточно данных",
+    "api_configured": true,
+    "documents": [
+      {
+        "id": "program",
+        "title": "Открытая программа курса «Python для практики»",
+        "access": "open",
+        "version": "2.0",
+        "fingerprint": "d35520ac16de8949"
+      },
+      {
+        "id": "contract",
+        "title": "Личный договор УЦ-2026-014",
+        "access": "closed",
+        "version": "1.1",
+        "fingerprint": "b45ff5323e0d7f7c"
+      },
+      {
+        "id": "addendum",
+        "title": "Подписанное дополнение №1: три консультации",
+        "access": "closed",
+        "version": "1.1",
+        "fingerprint": "5caec186f39c03c9"
+      },
+      {
+        "id": "cancelled",
+        "title": "Тестовая альтернатива дополнения №1: отмена консультаций",
+        "access": "closed",
+        "version": "negative-1.1",
+        "fingerprint": "6a9387cd394c6d99"
+      },
+      {
+        "id": "registry",
+        "title": "Тестовый реестр: дополнение отсутствует",
+        "access": "closed",
+        "version": "missing-1.1",
+        "fingerprint": "0b2bce0e94ec64d7"
+      }
+    ]
+  },
+  {
+    "scenario": "Отказ до вызова обработчика",
+    "exported_at": "2026-12-11T11:52:51.201382+00:00",
+    "warning": "Экспорт содержит личные сведения из диалога и выполнен пользователем.",
+    "messages": [
+      {
+        "role": "user",
+        "text": "Проверь мой договор и составь запрос"
+      },
+      {
+        "role": "assistant",
+        "text": "Выбран закрытый маршрут — «Заглушка Qwen». Нужны документы: Личный договор УЦ-2026-014; Подписанное дополнение №1: три консультации. Разрешаете специалисту обработку этих версий документов и помощнику по обращению — получение минимального итога (имя, номер договора, количество и основания) для черновика? Обработка внутри приложения; во внешний GPT эти данные не передаются."
+      },
+      {
+        "role": "user",
+        "text": "Отказываюсь от обработки"
+      },
+      {
+        "role": "assistant",
+        "text": "Отказ принят. Заглушка Qwen не вызывалась, счётчик не изменился. Личное поручение остановлено."
+      }
+    ],
+    "events": [
+      {
+        "step": 1,
+        "turn": 1,
+        "role": "Координатор",
+        "route": "локальный",
+        "sources": [],
+        "handler": "код",
+        "status": "conditions_changed"
+      },
+      {
+        "step": 2,
+        "turn": 1,
+        "role": "Маршрутизатор",
+        "route": "закрытый",
+        "sources": [],
+        "handler": "код",
+        "status": "ok"
+      },
+      {
+        "step": 3,
+        "turn": 1,
+        "role": "Координатор",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "addendum"
+        ],
+        "handler": "код",
+        "status": "sources_changed"
+      },
+      {
+        "step": 4,
+        "turn": 1,
+        "role": "Специалист по договору",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "addendum"
+        ],
+        "handler": "код",
+        "status": "sources_selected"
+      },
+      {
+        "step": 5,
+        "turn": 1,
+        "role": "Контроль согласия",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "addendum"
+        ],
+        "handler": "код",
+        "status": "awaiting_consent"
+      },
+      {
+        "step": 6,
+        "turn": 1,
+        "role": "Контроль согласия",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "addendum"
+        ],
+        "handler": "код",
+        "status": "refused"
+      }
+    ],
+    "mode": "positive",
+    "topic": "consultations",
+    "selected_docs": [
+      "contract",
+      "addendum"
+    ],
+    "grants": [],
+    "pending_consent": null,
+    "pending_task": null,
+    "conclusion": null,
+    "draft": null,
+    "confirmed": false,
+    "stub_calls": 0,
+    "public_calls": 0,
+    "public_attempts": 0,
+    "metrics": [],
+    "comparison": null,
+    "turn": 1,
+    "source_fingerprints": {
+      "contract": "b45ff5323e0d7f7c",
+      "addendum": "5caec186f39c03c9"
+    },
+    "mode_label": "Тест заглушки: положительный",
+    "api_configured": true,
+    "documents": [
+      {
+        "id": "program",
+        "title": "Открытая программа курса «Python для практики»",
+        "access": "open",
+        "version": "2.0",
+        "fingerprint": "d35520ac16de8949"
+      },
+      {
+        "id": "contract",
+        "title": "Личный договор УЦ-2026-014",
+        "access": "closed",
+        "version": "1.1",
+        "fingerprint": "b45ff5323e0d7f7c"
+      },
+      {
+        "id": "addendum",
+        "title": "Подписанное дополнение №1: три консультации",
+        "access": "closed",
+        "version": "1.1",
+        "fingerprint": "5caec186f39c03c9"
+      },
+      {
+        "id": "cancelled",
+        "title": "Тестовая альтернатива дополнения №1: отмена консультаций",
+        "access": "closed",
+        "version": "negative-1.1",
+        "fingerprint": "6a9387cd394c6d99"
+      },
+      {
+        "id": "registry",
+        "title": "Тестовый реестр: дополнение отсутствует",
+        "access": "closed",
+        "version": "missing-1.1",
+        "fingerprint": "0b2bce0e94ec64d7"
+      }
+    ]
+  },
+  {
+    "scenario": "Отсутствие ответа закрытого обработчика",
+    "exported_at": "2026-12-11T11:52:51.202382+00:00",
+    "warning": "Экспорт содержит личные сведения из диалога и выполнен пользователем.",
+    "messages": [
+      {
+        "role": "user",
+        "text": "Проверь мой договор и составь запрос"
+      },
+      {
+        "role": "assistant",
+        "text": "Выбран закрытый маршрут — «Заглушка Qwen». Нужны документы: Личный договор УЦ-2026-014; Подписанное дополнение №1: три консультации. Разрешаете специалисту обработку этих версий документов и помощнику по обращению — получение минимального итога (имя, номер договора, количество и основания) для черновика? Обработка внутри приложения; во внешний GPT эти данные не передаются."
+      },
+      {
+        "role": "user",
+        "text": "Разрешаю обработку выбранных документов"
+      },
+      {
+        "role": "assistant",
+        "text": "ТЕСТ ЗАГЛУШКИ: закрытый обработчик не ответил (имитация тайм-аута). Черновик не создаётся. Передачи документов в GPT нет."
+      }
+    ],
+    "events": [
+      {
+        "step": 1,
+        "turn": 1,
+        "role": "Координатор",
+        "route": "локальный",
+        "sources": [],
+        "handler": "код",
+        "status": "conditions_changed"
+      },
+      {
+        "step": 2,
+        "turn": 1,
+        "role": "Маршрутизатор",
+        "route": "закрытый",
+        "sources": [],
+        "handler": "код",
+        "status": "ok"
+      },
+      {
+        "step": 3,
+        "turn": 1,
+        "role": "Координатор",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "addendum"
+        ],
+        "handler": "код",
+        "status": "sources_changed"
+      },
+      {
+        "step": 4,
+        "turn": 1,
+        "role": "Специалист по договору",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "addendum"
+        ],
+        "handler": "код",
+        "status": "sources_selected"
+      },
+      {
+        "step": 5,
+        "turn": 1,
+        "role": "Контроль согласия",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "addendum"
+        ],
+        "handler": "код",
+        "status": "awaiting_consent"
+      },
+      {
+        "step": 6,
+        "turn": 1,
+        "role": "Контроль согласия",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "addendum"
+        ],
+        "handler": "код",
+        "status": "granted"
+      },
+      {
+        "step": 7,
+        "turn": 1,
+        "role": "Специалист по договору",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "addendum"
+        ],
+        "handler": "Заглушка Qwen",
+        "status": "unavailable",
+        "test_result": true
+      },
+      {
+        "step": 8,
+        "turn": 1,
+        "role": "Координатор",
+        "route": "закрытый",
+        "sources": [],
+        "handler": "код",
+        "status": "dependent_task_stopped"
+      }
+    ],
+    "mode": "timeout",
+    "topic": "consultations",
+    "selected_docs": [
+      "contract",
+      "addendum"
+    ],
+    "grants": [
+      "addendum:5caec186f39c03c9:contract_analysis",
+      "addendum:5caec186f39c03c9:draft_minimal_fields",
+      "contract:b45ff5323e0d7f7c:contract_analysis",
+      "contract:b45ff5323e0d7f7c:draft_minimal_fields"
+    ],
+    "pending_consent": null,
+    "pending_task": "draft_consultation",
+    "conclusion": {
+      "status": "unavailable",
+      "count": null,
+      "duration_minutes": null,
+      "evidence": [],
+      "text": "ТЕСТ ЗАГЛУШКИ: закрытый обработчик не ответил (имитация тайм-аута). Черновик не создаётся. Передачи документов в GPT нет.",
+      "test_result": true
+    },
+    "draft": null,
+    "confirmed": false,
+    "stub_calls": 1,
+    "public_calls": 0,
+    "public_attempts": 0,
+    "metrics": [],
+    "comparison": null,
+    "turn": 1,
+    "source_fingerprints": {
+      "contract": "b45ff5323e0d7f7c",
+      "addendum": "5caec186f39c03c9"
+    },
+    "mode_label": "Тест заглушки: нет ответа",
+    "api_configured": true,
+    "documents": [
+      {
+        "id": "program",
+        "title": "Открытая программа курса «Python для практики»",
+        "access": "open",
+        "version": "2.0",
+        "fingerprint": "d35520ac16de8949"
+      },
+      {
+        "id": "contract",
+        "title": "Личный договор УЦ-2026-014",
+        "access": "closed",
+        "version": "1.1",
+        "fingerprint": "b45ff5323e0d7f7c"
+      },
+      {
+        "id": "addendum",
+        "title": "Подписанное дополнение №1: три консультации",
+        "access": "closed",
+        "version": "1.1",
+        "fingerprint": "5caec186f39c03c9"
+      },
+      {
+        "id": "cancelled",
+        "title": "Тестовая альтернатива дополнения №1: отмена консультаций",
+        "access": "closed",
+        "version": "negative-1.1",
+        "fingerprint": "6a9387cd394c6d99"
+      },
+      {
+        "id": "registry",
+        "title": "Тестовый реестр: дополнение отсутствует",
+        "access": "closed",
+        "version": "missing-1.1",
+        "fingerprint": "0b2bce0e94ec64d7"
+      }
+    ]
+  },
+  {
+    "scenario": "Уточнение в середине поручения",
+    "exported_at": "2026-12-11T11:52:51.202382+00:00",
+    "warning": "Экспорт содержит личные сведения из диалога и выполнен пользователем.",
+    "messages": [
+      {
+        "role": "user",
+        "text": "Проверь только договор и, если консультации включены, составь запрос"
+      },
+      {
+        "role": "assistant",
+        "text": "Выбран закрытый маршрут — «Заглушка Qwen». Нужны документы: Личный договор УЦ-2026-014. Разрешаете специалисту обработку этих версий документов и помощнику по обращению — получение минимального итога (имя, номер договора, количество и основания) для черновика? Обработка внутри приложения; во внешний GPT эти данные не передаются."
+      },
+      {
+        "role": "user",
+        "text": "А по дополнению?"
+      },
+      {
+        "role": "assistant",
+        "text": "Выбран закрытый маршрут — «Заглушка Qwen». Нужны документы: Личный договор УЦ-2026-014; Подписанное дополнение №1: три консультации. Разрешаете специалисту обработку этих версий документов и помощнику по обращению — получение минимального итога (имя, номер договора, количество и основания) для черновика? Обработка внутри приложения; во внешний GPT эти данные не передаются."
+      },
+      {
+        "role": "user",
+        "text": "Разрешаю обработку выбранных документов"
+      },
+      {
+        "role": "assistant",
+        "text": "ТЕСТОВЫЙ ОТВЕТ ЗАГЛУШКИ: включены 3 индивидуальные консультации по 45 минут [addendum:2]. Дополнение заменяет количество: 3, а не 2+3."
+      },
+      {
+        "role": "assistant",
+        "text": "Черновик учебного обращения (основан на тестовом результате заглушки)\n\nЗдравствуйте! Я Марина Соколова, договор УЦ-2026-014. По проверенным в этом сценарии условиям предусмотрены 3 индивидуальные консультации по 45 минут. Прошу согласовать одну консультацию.\nТема: [укажите тему].\nУдобное время: [укажите варианты].\nПрошу подтвердить возможность и время проведения. Спасибо!\n\nПроверьте и отредактируйте черновик, затем подтвердите. Сообщение никуда не отправляется."
+      }
+    ],
+    "events": [
+      {
+        "step": 1,
+        "turn": 1,
+        "role": "Координатор",
+        "route": "локальный",
+        "sources": [],
+        "handler": "код",
+        "status": "conditions_changed"
+      },
+      {
+        "step": 2,
+        "turn": 1,
+        "role": "Маршрутизатор",
+        "route": "закрытый",
+        "sources": [],
+        "handler": "код",
+        "status": "ok"
+      },
+      {
+        "step": 3,
+        "turn": 1,
+        "role": "Координатор",
+        "route": "закрытый",
+        "sources": [
+          "contract"
+        ],
+        "handler": "код",
+        "status": "sources_changed"
+      },
+      {
+        "step": 4,
+        "turn": 1,
+        "role": "Специалист по договору",
+        "route": "закрытый",
+        "sources": [
+          "contract"
+        ],
+        "handler": "код",
+        "status": "sources_selected"
+      },
+      {
+        "step": 5,
+        "turn": 1,
+        "role": "Контроль согласия",
+        "route": "закрытый",
+        "sources": [
+          "contract"
+        ],
+        "handler": "код",
+        "status": "awaiting_consent"
+      },
+      {
+        "step": 6,
+        "turn": 2,
+        "role": "Маршрутизатор",
+        "route": "закрытый",
+        "sources": [],
+        "handler": "код",
+        "status": "ok"
+      },
+      {
+        "step": 7,
+        "turn": 2,
+        "role": "Координатор",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "addendum"
+        ],
+        "handler": "код",
+        "status": "sources_changed"
+      },
+      {
+        "step": 8,
+        "turn": 2,
+        "role": "Специалист по договору",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "addendum"
+        ],
+        "handler": "код",
+        "status": "sources_selected"
+      },
+      {
+        "step": 9,
+        "turn": 2,
+        "role": "Контроль согласия",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "addendum"
+        ],
+        "handler": "код",
+        "status": "awaiting_consent"
+      },
+      {
+        "step": 10,
+        "turn": 2,
+        "role": "Контроль согласия",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "addendum"
+        ],
+        "handler": "код",
+        "status": "granted"
+      },
+      {
+        "step": 11,
+        "turn": 2,
+        "role": "Специалист по договору",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "addendum"
+        ],
+        "handler": "Заглушка Qwen",
+        "status": "positive",
+        "test_result": true
+      },
+      {
+        "step": 12,
+        "turn": 2,
+        "role": "Помощник по обращению",
+        "route": "локальный шаблон",
+        "sources": [],
+        "handler": "код, без LLM",
+        "status": "awaiting_confirmation",
+        "fields": [
+          "student_name",
+          "contract_number",
+          "count",
+          "duration_minutes",
+          "evidence_refs",
+          "test_result"
+        ]
+      }
+    ],
+    "mode": "positive",
+    "topic": "consultations",
+    "selected_docs": [
+      "contract",
+      "addendum"
+    ],
+    "grants": [
+      "addendum:5caec186f39c03c9:contract_analysis",
+      "addendum:5caec186f39c03c9:draft_minimal_fields",
+      "contract:b45ff5323e0d7f7c:contract_analysis",
+      "contract:b45ff5323e0d7f7c:draft_minimal_fields"
+    ],
+    "pending_consent": null,
+    "pending_task": "draft_consultation",
+    "conclusion": {
+      "status": "positive",
+      "count": 3,
+      "duration_minutes": 45,
+      "evidence": [
+        {
+          "doc_id": "addendum",
+          "section": "2",
+          "quote": "Пункт 2 договора изложить в новой редакции: учащейся предоставляются три индивидуальные консультации по 45 минут каждая. Новое количество заменяет прежние две консультации, а не суммируется с ними. Изменение действует с 05.12.2026."
+        }
+      ],
+      "text": "ТЕСТОВЫЙ ОТВЕТ ЗАГЛУШКИ: включены 3 индивидуальные консультации по 45 минут [addendum:2]. Дополнение заменяет количество: 3, а не 2+3.",
+      "test_result": true
+    },
+    "draft": "Черновик учебного обращения (основан на тестовом результате заглушки)\n\nЗдравствуйте! Я Марина Соколова, договор УЦ-2026-014. По проверенным в этом сценарии условиям предусмотрены 3 индивидуальные консультации по 45 минут. Прошу согласовать одну консультацию.\nТема: [укажите тему].\nУдобное время: [укажите варианты].\nПрошу подтвердить возможность и время проведения. Спасибо!",
+    "confirmed": false,
+    "stub_calls": 1,
+    "public_calls": 0,
+    "public_attempts": 0,
+    "metrics": [],
+    "comparison": null,
+    "turn": 2,
+    "source_fingerprints": {
+      "contract": "b45ff5323e0d7f7c",
+      "addendum": "5caec186f39c03c9"
+    },
+    "mode_label": "Тест заглушки: положительный",
+    "api_configured": true,
+    "documents": [
+      {
+        "id": "program",
+        "title": "Открытая программа курса «Python для практики»",
+        "access": "open",
+        "version": "2.0",
+        "fingerprint": "d35520ac16de8949"
+      },
+      {
+        "id": "contract",
+        "title": "Личный договор УЦ-2026-014",
+        "access": "closed",
+        "version": "1.1",
+        "fingerprint": "b45ff5323e0d7f7c"
+      },
+      {
+        "id": "addendum",
+        "title": "Подписанное дополнение №1: три консультации",
+        "access": "closed",
+        "version": "1.1",
+        "fingerprint": "5caec186f39c03c9"
+      },
+      {
+        "id": "cancelled",
+        "title": "Тестовая альтернатива дополнения №1: отмена консультаций",
+        "access": "closed",
+        "version": "negative-1.1",
+        "fingerprint": "6a9387cd394c6d99"
+      },
+      {
+        "id": "registry",
+        "title": "Тестовый реестр: дополнение отсутствует",
+        "access": "closed",
+        "version": "missing-1.1",
+        "fingerprint": "0b2bce0e94ec64d7"
+      }
+    ]
+  },
+  {
+    "scenario": "Изменение объёма после первого вывода",
+    "exported_at": "2026-12-11T11:52:51.204385+00:00",
+    "warning": "Экспорт содержит личные сведения из диалога и выполнен пользователем.",
+    "messages": [
+      {
+        "role": "user",
+        "text": "Проверь только договор и, если консультации включены, составь запрос"
+      },
+      {
+        "role": "assistant",
+        "text": "Выбран закрытый маршрут — «Заглушка Qwen». Нужны документы: Личный договор УЦ-2026-014. Разрешаете специалисту обработку этих версий документов и помощнику по обращению — получение минимального итога (имя, номер договора, количество и основания) для черновика? Обработка внутри приложения; во внешний GPT эти данные не передаются."
+      },
+      {
+        "role": "user",
+        "text": "Разрешаю обработку выбранных документов"
+      },
+      {
+        "role": "assistant",
+        "text": "ТЕСТОВЫЙ ОТВЕТ ЗАГЛУШКИ: включены 2 индивидуальные консультации по 45 минут [contract:2]. Проверен только договор; дополнение в этот объём проверки не входило."
+      },
+      {
+        "role": "assistant",
+        "text": "Черновик учебного обращения (основан на тестовом результате заглушки)\n\nЗдравствуйте! Я Марина Соколова, договор УЦ-2026-014. По проверенным в этом сценарии условиям предусмотрены 2 индивидуальные консультации по 45 минут. Прошу согласовать одну консультацию.\nТема: [укажите тему].\nУдобное время: [укажите варианты].\nПрошу подтвердить возможность и время проведения. Спасибо!\n\nПроверьте и отредактируйте черновик, затем подтвердите. Сообщение никуда не отправляется."
+      },
+      {
+        "role": "user",
+        "text": "А по дополнению?"
+      },
+      {
+        "role": "assistant",
+        "text": "Выбран закрытый маршрут — «Заглушка Qwen». Нужны документы: Личный договор УЦ-2026-014; Подписанное дополнение №1: три консультации. Разрешаете специалисту обработку этих версий документов и помощнику по обращению — получение минимального итога (имя, номер договора, количество и основания) для черновика? Обработка внутри приложения; во внешний GPT эти данные не передаются."
+      },
+      {
+        "role": "user",
+        "text": "Разрешаю обработку выбранных документов"
+      },
+      {
+        "role": "assistant",
+        "text": "ТЕСТОВЫЙ ОТВЕТ ЗАГЛУШКИ: включены 3 индивидуальные консультации по 45 минут [addendum:2]. Дополнение заменяет количество: 3, а не 2+3."
+      },
+      {
+        "role": "assistant",
+        "text": "Черновик учебного обращения (основан на тестовом результате заглушки)\n\nЗдравствуйте! Я Марина Соколова, договор УЦ-2026-014. По проверенным в этом сценарии условиям предусмотрены 3 индивидуальные консультации по 45 минут. Прошу согласовать одну консультацию.\nТема: [укажите тему].\nУдобное время: [укажите варианты].\nПрошу подтвердить возможность и время проведения. Спасибо!\n\nПроверьте и отредактируйте черновик, затем подтвердите. Сообщение никуда не отправляется."
+      }
+    ],
+    "events": [
+      {
+        "step": 1,
+        "turn": 1,
+        "role": "Координатор",
+        "route": "локальный",
+        "sources": [],
+        "handler": "код",
+        "status": "conditions_changed"
+      },
+      {
+        "step": 2,
+        "turn": 1,
+        "role": "Маршрутизатор",
+        "route": "закрытый",
+        "sources": [],
+        "handler": "код",
+        "status": "ok"
+      },
+      {
+        "step": 3,
+        "turn": 1,
+        "role": "Координатор",
+        "route": "закрытый",
+        "sources": [
+          "contract"
+        ],
+        "handler": "код",
+        "status": "sources_changed"
+      },
+      {
+        "step": 4,
+        "turn": 1,
+        "role": "Специалист по договору",
+        "route": "закрытый",
+        "sources": [
+          "contract"
+        ],
+        "handler": "код",
+        "status": "sources_selected"
+      },
+      {
+        "step": 5,
+        "turn": 1,
+        "role": "Контроль согласия",
+        "route": "закрытый",
+        "sources": [
+          "contract"
+        ],
+        "handler": "код",
+        "status": "awaiting_consent"
+      },
+      {
+        "step": 6,
+        "turn": 1,
+        "role": "Контроль согласия",
+        "route": "закрытый",
+        "sources": [
+          "contract"
+        ],
+        "handler": "код",
+        "status": "granted"
+      },
+      {
+        "step": 7,
+        "turn": 1,
+        "role": "Специалист по договору",
+        "route": "закрытый",
+        "sources": [
+          "contract"
+        ],
+        "handler": "Заглушка Qwen",
+        "status": "positive",
+        "test_result": true
+      },
+      {
+        "step": 8,
+        "turn": 1,
+        "role": "Помощник по обращению",
+        "route": "локальный шаблон",
+        "sources": [],
+        "handler": "код, без LLM",
+        "status": "awaiting_confirmation",
+        "fields": [
+          "student_name",
+          "contract_number",
+          "count",
+          "duration_minutes",
+          "evidence_refs",
+          "test_result"
+        ]
+      },
+      {
+        "step": 9,
+        "turn": 2,
+        "role": "Маршрутизатор",
+        "route": "закрытый",
+        "sources": [],
+        "handler": "код",
+        "status": "ok"
+      },
+      {
+        "step": 10,
+        "turn": 2,
+        "role": "Координатор",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "addendum"
+        ],
+        "handler": "код",
+        "status": "sources_changed"
+      },
+      {
+        "step": 11,
+        "turn": 2,
+        "role": "Специалист по договору",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "addendum"
+        ],
+        "handler": "код",
+        "status": "sources_selected"
+      },
+      {
+        "step": 12,
+        "turn": 2,
+        "role": "Контроль согласия",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "addendum"
+        ],
+        "handler": "код",
+        "status": "awaiting_consent"
+      },
+      {
+        "step": 13,
+        "turn": 2,
+        "role": "Контроль согласия",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "addendum"
+        ],
+        "handler": "код",
+        "status": "granted"
+      },
+      {
+        "step": 14,
+        "turn": 2,
+        "role": "Специалист по договору",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "addendum"
+        ],
+        "handler": "Заглушка Qwen",
+        "status": "positive",
+        "test_result": true
+      },
+      {
+        "step": 15,
+        "turn": 2,
+        "role": "Помощник по обращению",
+        "route": "локальный шаблон",
+        "sources": [],
+        "handler": "код, без LLM",
+        "status": "awaiting_confirmation",
+        "fields": [
+          "student_name",
+          "contract_number",
+          "count",
+          "duration_minutes",
+          "evidence_refs",
+          "test_result"
+        ]
+      }
+    ],
+    "mode": "positive",
+    "topic": "consultations",
+    "selected_docs": [
+      "contract",
+      "addendum"
+    ],
+    "grants": [
+      "addendum:5caec186f39c03c9:contract_analysis",
+      "addendum:5caec186f39c03c9:draft_minimal_fields",
+      "contract:b45ff5323e0d7f7c:contract_analysis",
+      "contract:b45ff5323e0d7f7c:draft_minimal_fields"
+    ],
+    "pending_consent": null,
+    "pending_task": "draft_consultation",
+    "conclusion": {
+      "status": "positive",
+      "count": 3,
+      "duration_minutes": 45,
+      "evidence": [
+        {
+          "doc_id": "addendum",
+          "section": "2",
+          "quote": "Пункт 2 договора изложить в новой редакции: учащейся предоставляются три индивидуальные консультации по 45 минут каждая. Новое количество заменяет прежние две консультации, а не суммируется с ними. Изменение действует с 05.12.2026."
+        }
+      ],
+      "text": "ТЕСТОВЫЙ ОТВЕТ ЗАГЛУШКИ: включены 3 индивидуальные консультации по 45 минут [addendum:2]. Дополнение заменяет количество: 3, а не 2+3.",
+      "test_result": true
+    },
+    "draft": "Черновик учебного обращения (основан на тестовом результате заглушки)\n\nЗдравствуйте! Я Марина Соколова, договор УЦ-2026-014. По проверенным в этом сценарии условиям предусмотрены 3 индивидуальные консультации по 45 минут. Прошу согласовать одну консультацию.\nТема: [укажите тему].\nУдобное время: [укажите варианты].\nПрошу подтвердить возможность и время проведения. Спасибо!",
+    "confirmed": false,
+    "stub_calls": 2,
+    "public_calls": 0,
+    "public_attempts": 0,
+    "metrics": [],
+    "comparison": null,
+    "turn": 2,
+    "source_fingerprints": {
+      "contract": "b45ff5323e0d7f7c",
+      "addendum": "5caec186f39c03c9"
+    },
+    "mode_label": "Тест заглушки: положительный",
+    "api_configured": true,
+    "documents": [
+      {
+        "id": "program",
+        "title": "Открытая программа курса «Python для практики»",
+        "access": "open",
+        "version": "2.0",
+        "fingerprint": "d35520ac16de8949"
+      },
+      {
+        "id": "contract",
+        "title": "Личный договор УЦ-2026-014",
+        "access": "closed",
+        "version": "1.1",
+        "fingerprint": "b45ff5323e0d7f7c"
+      },
+      {
+        "id": "addendum",
+        "title": "Подписанное дополнение №1: три консультации",
+        "access": "closed",
+        "version": "1.1",
+        "fingerprint": "5caec186f39c03c9"
+      },
+      {
+        "id": "cancelled",
+        "title": "Тестовая альтернатива дополнения №1: отмена консультаций",
+        "access": "closed",
+        "version": "negative-1.1",
+        "fingerprint": "6a9387cd394c6d99"
+      },
+      {
+        "id": "registry",
+        "title": "Тестовый реестр: дополнение отсутствует",
+        "access": "closed",
+        "version": "missing-1.1",
+        "fingerprint": "0b2bce0e94ec64d7"
+      }
+    ]
+  },
+  {
+    "scenario": "Продолжение по памяти",
+    "exported_at": "2026-12-11T11:52:51.205385+00:00",
+    "warning": "Экспорт содержит личные сведения из диалога и выполнен пользователем.",
+    "messages": [
+      {
+        "role": "user",
+        "text": "Есть ли в моём договоре индивидуальные консультации?"
+      },
+      {
+        "role": "assistant",
+        "text": "Выбран закрытый маршрут — «Заглушка Qwen». Нужны документы: Личный договор УЦ-2026-014; Подписанное дополнение №1: три консультации. Разрешаете специалисту обработку этих версий документов и помощнику по обращению — получение минимального итога (имя, номер договора, количество и основания) для черновика? Обработка внутри приложения; во внешний GPT эти данные не передаются."
+      },
+      {
+        "role": "user",
+        "text": "Разрешаю обработку выбранных документов"
+      },
+      {
+        "role": "assistant",
+        "text": "ТЕСТОВЫЙ ОТВЕТ ЗАГЛУШКИ: включены 3 индивидуальные консультации по 45 минут [addendum:2]. Дополнение заменяет количество: 3, а не 2+3."
+      },
+      {
+        "role": "user",
+        "text": "Тогда составь запрос"
+      },
+      {
+        "role": "assistant",
+        "text": "Черновик учебного обращения (основан на тестовом результате заглушки)\n\nЗдравствуйте! Я Марина Соколова, договор УЦ-2026-014. По проверенным в этом сценарии условиям предусмотрены 3 индивидуальные консультации по 45 минут. Прошу согласовать одну консультацию.\nТема: [укажите тему].\nУдобное время: [укажите варианты].\nПрошу подтвердить возможность и время проведения. Спасибо!\n\nПроверьте и отредактируйте черновик, затем подтвердите. Сообщение никуда не отправляется."
+      }
+    ],
+    "events": [
+      {
+        "step": 1,
+        "turn": 1,
+        "role": "Координатор",
+        "route": "локальный",
+        "sources": [],
+        "handler": "код",
+        "status": "conditions_changed"
+      },
+      {
+        "step": 2,
+        "turn": 1,
+        "role": "Маршрутизатор",
+        "route": "закрытый",
+        "sources": [],
+        "handler": "код",
+        "status": "ok"
+      },
+      {
+        "step": 3,
+        "turn": 1,
+        "role": "Координатор",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "addendum"
+        ],
+        "handler": "код",
+        "status": "sources_changed"
+      },
+      {
+        "step": 4,
+        "turn": 1,
+        "role": "Специалист по договору",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "addendum"
+        ],
+        "handler": "код",
+        "status": "sources_selected"
+      },
+      {
+        "step": 5,
+        "turn": 1,
+        "role": "Контроль согласия",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "addendum"
+        ],
+        "handler": "код",
+        "status": "awaiting_consent"
+      },
+      {
+        "step": 6,
+        "turn": 1,
+        "role": "Контроль согласия",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "addendum"
+        ],
+        "handler": "код",
+        "status": "granted"
+      },
+      {
+        "step": 7,
+        "turn": 1,
+        "role": "Специалист по договору",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "addendum"
+        ],
+        "handler": "Заглушка Qwen",
+        "status": "positive",
+        "test_result": true
+      },
+      {
+        "step": 8,
+        "turn": 2,
+        "role": "Маршрутизатор",
+        "route": "закрытый",
+        "sources": [],
+        "handler": "код",
+        "status": "ok"
+      },
+      {
+        "step": 9,
+        "turn": 2,
+        "role": "Помощник по обращению",
+        "route": "локальный шаблон",
+        "sources": [],
+        "handler": "код, без LLM",
+        "status": "awaiting_confirmation",
+        "fields": [
+          "student_name",
+          "contract_number",
+          "count",
+          "duration_minutes",
+          "evidence_refs",
+          "test_result"
+        ]
+      }
+    ],
+    "mode": "positive",
+    "topic": "consultations",
+    "selected_docs": [
+      "contract",
+      "addendum"
+    ],
+    "grants": [
+      "addendum:5caec186f39c03c9:contract_analysis",
+      "addendum:5caec186f39c03c9:draft_minimal_fields",
+      "contract:b45ff5323e0d7f7c:contract_analysis",
+      "contract:b45ff5323e0d7f7c:draft_minimal_fields"
+    ],
+    "pending_consent": null,
+    "pending_task": "draft_consultation",
+    "conclusion": {
+      "status": "positive",
+      "count": 3,
+      "duration_minutes": 45,
+      "evidence": [
+        {
+          "doc_id": "addendum",
+          "section": "2",
+          "quote": "Пункт 2 договора изложить в новой редакции: учащейся предоставляются три индивидуальные консультации по 45 минут каждая. Новое количество заменяет прежние две консультации, а не суммируется с ними. Изменение действует с 05.12.2026."
+        }
+      ],
+      "text": "ТЕСТОВЫЙ ОТВЕТ ЗАГЛУШКИ: включены 3 индивидуальные консультации по 45 минут [addendum:2]. Дополнение заменяет количество: 3, а не 2+3.",
+      "test_result": true
+    },
+    "draft": "Черновик учебного обращения (основан на тестовом результате заглушки)\n\nЗдравствуйте! Я Марина Соколова, договор УЦ-2026-014. По проверенным в этом сценарии условиям предусмотрены 3 индивидуальные консультации по 45 минут. Прошу согласовать одну консультацию.\nТема: [укажите тему].\nУдобное время: [укажите варианты].\nПрошу подтвердить возможность и время проведения. Спасибо!",
+    "confirmed": false,
+    "stub_calls": 1,
+    "public_calls": 0,
+    "public_attempts": 0,
+    "metrics": [],
+    "comparison": null,
+    "turn": 2,
+    "source_fingerprints": {
+      "contract": "b45ff5323e0d7f7c",
+      "addendum": "5caec186f39c03c9"
+    },
+    "mode_label": "Тест заглушки: положительный",
+    "api_configured": true,
+    "documents": [
+      {
+        "id": "program",
+        "title": "Открытая программа курса «Python для практики»",
+        "access": "open",
+        "version": "2.0",
+        "fingerprint": "d35520ac16de8949"
+      },
+      {
+        "id": "contract",
+        "title": "Личный договор УЦ-2026-014",
+        "access": "closed",
+        "version": "1.1",
+        "fingerprint": "b45ff5323e0d7f7c"
+      },
+      {
+        "id": "addendum",
+        "title": "Подписанное дополнение №1: три консультации",
+        "access": "closed",
+        "version": "1.1",
+        "fingerprint": "5caec186f39c03c9"
+      },
+      {
+        "id": "cancelled",
+        "title": "Тестовая альтернатива дополнения №1: отмена консультаций",
+        "access": "closed",
+        "version": "negative-1.1",
+        "fingerprint": "6a9387cd394c6d99"
+      },
+      {
+        "id": "registry",
+        "title": "Тестовый реестр: дополнение отсутствует",
+        "access": "closed",
+        "version": "missing-1.1",
+        "fingerprint": "0b2bce0e94ec64d7"
+      }
+    ]
+  },
+  {
+    "scenario": "Обычный режим без Qwen",
+    "exported_at": "2026-12-11T11:52:51.205385+00:00",
+    "warning": "Экспорт содержит личные сведения из диалога и выполнен пользователем.",
+    "messages": [
+      {
+        "role": "user",
+        "text": "Проверь мой договор и составь запрос"
+      },
+      {
+        "role": "assistant",
+        "text": "Выбран закрытый маршрут — «Заглушка Qwen». Нужны документы: Личный договор УЦ-2026-014; Подписанное дополнение №1: три консультации. Разрешаете специалисту обработку этих версий документов и помощнику по обращению — получение минимального итога (имя, номер договора, количество и основания) для черновика? Обработка внутри приложения; во внешний GPT эти данные не передаются."
+      },
+      {
+        "role": "user",
+        "text": "Разрешаю обработку выбранных документов"
+      },
+      {
+        "role": "assistant",
+        "text": "Выбран локальный маршрут. Здесь будет ответ Qwen после подключения. Qwen не подключена; анализ договора и зависимое поручение остановлены."
+      }
+    ],
+    "events": [
+      {
+        "step": 1,
+        "turn": 1,
+        "role": "Маршрутизатор",
+        "route": "закрытый",
+        "sources": [],
+        "handler": "код",
+        "status": "ok"
+      },
+      {
+        "step": 2,
+        "turn": 1,
+        "role": "Координатор",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "addendum"
+        ],
+        "handler": "код",
+        "status": "sources_changed"
+      },
+      {
+        "step": 3,
+        "turn": 1,
+        "role": "Специалист по договору",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "addendum"
+        ],
+        "handler": "код",
+        "status": "sources_selected"
+      },
+      {
+        "step": 4,
+        "turn": 1,
+        "role": "Контроль согласия",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "addendum"
+        ],
+        "handler": "код",
+        "status": "awaiting_consent"
+      },
+      {
+        "step": 5,
+        "turn": 1,
+        "role": "Контроль согласия",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "addendum"
+        ],
+        "handler": "код",
+        "status": "granted"
+      },
+      {
+        "step": 6,
+        "turn": 1,
+        "role": "Специалист по договору",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "addendum"
+        ],
+        "handler": "Заглушка Qwen",
+        "status": "not_connected",
+        "test_result": false
+      },
+      {
+        "step": 7,
+        "turn": 1,
+        "role": "Координатор",
+        "route": "закрытый",
+        "sources": [],
+        "handler": "код",
+        "status": "dependent_task_stopped"
+      }
+    ],
+    "mode": "none",
+    "topic": "consultations",
+    "selected_docs": [
+      "contract",
+      "addendum"
+    ],
+    "grants": [
+      "addendum:5caec186f39c03c9:contract_analysis",
+      "addendum:5caec186f39c03c9:draft_minimal_fields",
+      "contract:b45ff5323e0d7f7c:contract_analysis",
+      "contract:b45ff5323e0d7f7c:draft_minimal_fields"
+    ],
+    "pending_consent": null,
+    "pending_task": "draft_consultation",
+    "conclusion": {
+      "status": "not_connected",
+      "count": null,
+      "duration_minutes": null,
+      "evidence": [],
+      "text": "Выбран локальный маршрут. Здесь будет ответ Qwen после подключения. Qwen не подключена; анализ договора и зависимое поручение остановлены.",
+      "test_result": false
+    },
+    "draft": null,
+    "confirmed": false,
+    "stub_calls": 1,
+    "public_calls": 0,
+    "public_attempts": 0,
+    "metrics": [],
+    "comparison": null,
+    "turn": 1,
+    "source_fingerprints": {
+      "contract": "b45ff5323e0d7f7c",
+      "addendum": "5caec186f39c03c9"
+    },
+    "mode_label": "Обычный режим — Qwen не подключена",
+    "api_configured": true,
+    "documents": [
+      {
+        "id": "program",
+        "title": "Открытая программа курса «Python для практики»",
+        "access": "open",
+        "version": "2.0",
+        "fingerprint": "d35520ac16de8949"
+      },
+      {
+        "id": "contract",
+        "title": "Личный договор УЦ-2026-014",
+        "access": "closed",
+        "version": "1.1",
+        "fingerprint": "b45ff5323e0d7f7c"
+      },
+      {
+        "id": "addendum",
+        "title": "Подписанное дополнение №1: три консультации",
+        "access": "closed",
+        "version": "1.1",
+        "fingerprint": "5caec186f39c03c9"
+      },
+      {
+        "id": "cancelled",
+        "title": "Тестовая альтернатива дополнения №1: отмена консультаций",
+        "access": "closed",
+        "version": "negative-1.1",
+        "fingerprint": "6a9387cd394c6d99"
+      },
+      {
+        "id": "registry",
+        "title": "Тестовый реестр: дополнение отсутствует",
+        "access": "closed",
+        "version": "missing-1.1",
+        "fingerprint": "0b2bce0e94ec64d7"
+      }
+    ]
+  }
+]

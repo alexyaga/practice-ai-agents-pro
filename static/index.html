@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Практика — помощник учебного центра</title><link rel="stylesheet" href="/styles.css"><script src="/app.js" defer></script></head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="Практика, главная"><span class="brand-icon">п</span>практика<span class="brand-dot">.</span></a>
+    <div class="workspace-label">УЧЕБНЫЙ ЦЕНТР</div>
+    <h1>Ваш помощник<br>по обучению</h1>
+    <p class="sidebar-intro">Программа курса, личные условия и подготовка обращения — в одном диалоге.</p>
+    <button id="reset" class="new-chat">＋ Новый диалог</button>
+    <section class="history-section" aria-label="История чатов"><div class="history-heading"><h2>История чатов</h2><button id="export-all" class="text-button">Скачать все</button></div><p class="small">Каждый сценарий сохраняется отдельно.</p><div id="chat-list" class="chat-list"></div></section>
+    <details id="trash-panel" class="trash-panel" hidden><summary>Корзина (<span id="trash-count">0</span>)</summary><div id="trash-list"></div></details>
+    <div class="sidebar-section"><h2>Источники</h2><p class="small">Программа курса и личные условия обучения.</p><div id="sources"></div></div>
+    <div class="privacy"><span class="shield">◈</span><div><strong>Личные данные остаются здесь</strong><p>Договоры обрабатываются только после вашего согласия.</p></div></div>
+    <div class="sidebar-bottom">Учебный проект · Pro<br>GPT API + заглушка Qwen</div>
+  </aside>
+  <main>
+    <header class="topbar"><div><span class="eyebrow">ПОМОЩНИК УЧЕБНОГО ЦЕНТРА</span><div class="page-title">Давайте разберёмся вместе</div></div><span id="api-status" class="status-pill">Проверяем GPT API</span></header>
+    <div class="content">
+      <section class="chat-panel" aria-label="Чат">
+        <div class="chat-heading"><div class="assistant-avatar">П</div><div class="chat-title-wrap"><strong id="chat-title">Новый диалог</strong><span>Помощник «Практики» · Python для практики</span><div class="chat-management"><button id="rename-chat" class="text-button">Переименовать чат</button><button id="delete-chat" class="text-button danger-text">Удалить чат</button></div></div><div class="export-actions"><button id="export-text" class="text-button">Скачать TXT</button><button id="export" class="text-button">Скачать JSON</button></div></div>
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <div id="consent" class="consent" hidden><strong>Разрешение на закрытую обработку</strong><p>Специалист получит выбранные документы. Помощник по обращению — имя, номер договора и итог проверки. Во внешний API эти данные не передаются. Разрешение действует в этой сессии для выбранных версий.</p><div class="button-row"><button id="allow" class="primary">Разрешить обработку</button><button id="deny" class="secondary">Отказаться</button></div></div>
+        <div id="draft-panel" class="draft-panel" hidden><label for="draft">Проверьте и отредактируйте черновик</label><textarea id="draft" rows="8" maxlength="6000"></textarea><button id="confirm" class="primary">Подтвердить черновик</button><p class="small">Подтверждение сохраняет черновик в сессии. Отправки нет.</p></div>
+        <div id="suggestions" class="suggestions"><button data-prompt="Что входит в программу курса?">Что входит в курс?</button><button data-prompt="Есть ли в моём договоре индивидуальные консультации?">Мои консультации</button><button data-prompt="Проверь мой договор с дополнением и, если консультации включены, составь запрос на одну из них">Проверить и составить запрос</button></div>
+        <form id="chat-form" class="composer"><label class="sr-only" for="question">Ваш вопрос</label><textarea id="question" placeholder="Задайте вопрос об обучении…" rows="2" maxlength="4000" required></textarea><button type="submit" class="send-button">Отправить</button></form>
+        <div class="composer-footer"><span id="busy" role="status">Вы решаете, какие документы разрешить к обработке.</span><button id="revoke" class="text-button">Отозвать согласие</button></div>
+        <p id="error" class="error" role="alert" hidden></p>
+      </section>
+      <aside class="inspector" aria-label="Маршруты и проверки">
+        <section class="inspector-card"><span class="eyebrow">РЕЖИМ ПРОВЕРКИ</span><h2>Закрытый обработчик</h2><label for="mode" class="small">Режим следующего сообщения</label><select id="mode"><option value="none">Обычный: Qwen не подключена</option><option value="positive">Тест: консультации включены</option><option value="negative">Тест: консультации отменены</option><option value="insufficient">Тест: недостаточно документов</option><option value="timeout">Тест: обработчик не ответил</option></select><p class="mode-hint">Тесты подставляют заданные ответы. Реальная локальная модель не вызывается.</p><div id="active-mode" class="mode-label"></div><div class="counters"><div><strong id="stub-count">0</strong><span>вызовов заглушки</span></div><div><strong id="gpt-count">0</strong><span>вызовов GPT</span></div></div></section>
+        <section class="inspector-card"><div class="section-title"><h2>Ход выполнения</h2><span class="small">роли и маршруты</span></div><div id="trace" class="trace"><p class="small">Здесь появится последовательность действий.</p></div></section>
+        <details class="inspector-card"><summary>Память диалога</summary><dl id="memory"></dl></details>
+        <section class="inspector-card compare-card"><span class="eyebrow">ЭКСПЕРИМЕНТ</span><h2>Полный и краткий контекст</h2><p class="small">Один публичный вопрос, два варианта открытого источника. При настроенном API — два реальных вызова GPT.</p><button id="compare" class="secondary wide">Сравнить контекст</button></section>
+      </aside>
+      <section id="comparison" class="comparison" hidden></section>
+    </div>
+    <footer>Все чаты сохраняются на этом компьютере. Новый диалог не удаляет предыдущие. Результаты заглушки не являются анализом документов языковой моделью.</footer>
+  </main>
+</div>
+<dialog id="document-dialog"><div class="dialog-header"><h2 id="document-title"></h2><button id="close-dialog" class="secondary">Закрыть</button></div><div id="document-body"></div></dialog>
+<dialog id="rename-dialog"><form id="rename-form"><h2>Название чата</h2><p class="small">Например: «Проверка 3 — отказ от обработки».</p><label for="chat-name">Название</label><input id="chat-name" maxlength="80" required><div class="button-row"><button type="submit" class="primary">Сохранить название</button><button id="cancel-rename" type="button" class="secondary">Отмена</button></div></form></dialog>
+<dialog id="delete-dialog" aria-labelledby="delete-heading"><h2 id="delete-heading">Удалить чат?</h2><p id="delete-chat-title"></p><p class="small">Чат исчезнет из истории и выгрузки всех чатов. Его можно будет восстановить из корзины вместе с перепиской и результатами.</p><div class="button-row"><button id="cancel-delete" class="secondary">Оставить чат</button><button id="confirm-delete" class="danger-button">Удалить в корзину</button></div></dialog>
+</body></html>

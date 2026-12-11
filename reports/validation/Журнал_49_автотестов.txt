@@ -1,0 +1,54 @@
+test_closed_source_denied_without_grant (test_boundaries.HTTPBoundary.test_closed_source_denied_without_grant) ... ok
+test_foreign_origin_denied (test_boundaries.HTTPBoundary.test_foreign_origin_denied) ... ok
+test_full_workflow_and_session_isolation (test_boundaries.HTTPBoundary.test_full_workflow_and_session_isolation) ... ok
+test_new_topic_cancels_pending_consent (test_boundaries.HTTPBoundary.test_new_topic_cancels_pending_consent) ... ok
+test_closed_document_rejected_before_network (test_boundaries.PublicBoundary.test_closed_document_rejected_before_network) ... ok
+test_payload_and_usage_from_responses_api (test_boundaries.PublicBoundary.test_payload_and_usage_from_responses_api) ... ok
+test_raw_question_rejected_before_network (test_boundaries.PublicBoundary.test_raw_question_rejected_before_network) ... ok
+test_short_context_retains_critical_condition (test_boundaries.PublicBoundary.test_short_context_retains_critical_condition) ... ok
+test_timeout_returns_error_without_exposing_key (test_boundaries.PublicBoundary.test_timeout_returns_error_without_exposing_key) ... ok
+test_old_database_migrates_once_without_losing_state (test_persistence.LegacyMigration.test_old_database_migrates_once_without_losing_state) ... ok
+test_confirmed_edited_draft_and_counter_survive_restart (test_persistence.PersistentChats.test_confirmed_edited_draft_and_counter_survive_restart) ... ok
+test_database_contains_state_but_not_raw_session_token (test_persistence.PersistentChats.test_database_contains_state_but_not_raw_session_token) ... ok
+test_delete_active_chat_preserves_other_and_restores_after_restart (test_persistence.PersistentChats.test_delete_active_chat_preserves_other_and_restores_after_restart) ... ok
+test_delete_inactive_chat_does_not_change_open_chat (test_persistence.PersistentChats.test_delete_inactive_chat_does_not_change_open_chat) ... ok
+test_delete_last_chat_creates_empty_replacement (test_persistence.PersistentChats.test_delete_last_chat_creates_empty_replacement) ... ok
+test_delete_requires_explicit_id_and_confirmation (test_persistence.PersistentChats.test_delete_requires_explicit_id_and_confirmation) ... ok
+test_deleted_chat_is_not_readable_exported_or_updated (test_persistence.PersistentChats.test_deleted_chat_is_not_readable_exported_or_updated) ... ok
+test_document_change_invalidates_saved_consent_and_draft (test_persistence.PersistentChats.test_document_change_invalidates_saved_consent_and_draft) ... ok
+test_explicit_chat_target_prevents_cross_tab_writes (test_persistence.PersistentChats.test_explicit_chat_target_prevents_cross_tab_writes) ... ok
+test_exports_include_full_transcript_and_all_chats (test_persistence.PersistentChats.test_exports_include_full_transcript_and_all_chats) ... ok
+test_foreign_chat_cannot_be_deleted_or_restored (test_persistence.PersistentChats.test_foreign_chat_cannot_be_deleted_or_restored) ... ok
+test_foreign_chat_cannot_be_read_selected_renamed_or_exported (test_persistence.PersistentChats.test_foreign_chat_cannot_be_read_selected_renamed_or_exported) ... ok
+test_named_scenarios_restore_independently (test_persistence.PersistentChats.test_named_scenarios_restore_independently) ... ok
+test_new_dialogue_keeps_old_chat (test_persistence.PersistentChats.test_new_dialogue_keeps_old_chat) ... ok
+test_parallel_requests_do_not_lose_messages (test_persistence.PersistentChats.test_parallel_requests_do_not_lose_messages) ... ok
+test_pending_consent_and_task_survive_restart (test_persistence.PersistentChats.test_pending_consent_and_task_survive_restart) ... ok
+test_rename_validation_and_reading_do_not_reorder_history (test_persistence.PersistentChats.test_rename_validation_and_reading_do_not_reorder_history) ... ok
+test_revoke_is_saved_and_cannot_restore_old_private_state (test_persistence.PersistentChats.test_revoke_is_saved_and_cannot_restore_old_private_state) ... ok
+test_sessions_stay_isolated_after_restart (test_persistence.PersistentChats.test_sessions_stay_isolated_after_restart) ... ok
+test_alternative_fixture_with_contract_only_requests_more_sources (test_workflows.Workflows.test_alternative_fixture_with_contract_only_requests_more_sources) ... ok
+test_apparently_general_personal_question_requires_contract (test_workflows.Workflows.test_apparently_general_personal_question_requires_contract) ... ok
+test_changed_scenario_invalidates_old_conclusion (test_workflows.Workflows.test_changed_scenario_invalidates_old_conclusion) ... ok
+test_expanded_course_topics_use_public_route (test_workflows.Workflows.test_expanded_course_topics_use_public_route) ... ok
+test_fixture_evidence_is_present_in_selected_document (test_workflows.Workflows.test_fixture_evidence_is_present_in_selected_document) ... ok
+test_followup_addendum_preserves_dependent_task (test_workflows.Workflows.test_followup_addendum_preserves_dependent_task) ... ok
+test_insufficient_data_stops_task (test_workflows.Workflows.test_insufficient_data_stops_task) ... ok
+test_invalid_mode_is_rejected (test_workflows.Workflows.test_invalid_mode_is_rejected) ... ok
+test_mixed_request_is_split_without_raw_text (test_workflows.Workflows.test_mixed_request_is_split_without_raw_text) ... ok
+test_negative_stops_draft_and_uses_cancelled_source (test_workflows.Workflows.test_negative_stops_draft_and_uses_cancelled_source) ... ok
+test_new_public_topic_does_not_inherit_private_followup (test_workflows.Workflows.test_new_public_topic_does_not_inherit_private_followup) ... ok
+test_normal_stub_never_claims_to_read_contract (test_workflows.Workflows.test_normal_stub_never_claims_to_read_contract) ... ok
+test_positive_dependent_task_and_confirmation (test_workflows.Workflows.test_positive_dependent_task_and_confirmation) ... ok
+test_public_uses_only_open_sources (test_workflows.Workflows.test_public_uses_only_open_sources) ... ok
+test_refusal_prevents_handler_and_clears_task (test_workflows.Workflows.test_refusal_prevents_handler_and_clears_task) ... ok
+test_revoke_clears_private_state_and_blocks_confirmation (test_workflows.Workflows.test_revoke_clears_private_state_and_blocks_confirmation) ... ok
+test_then_draft_uses_memory_without_second_stub_call (test_workflows.Workflows.test_then_draft_uses_memory_without_second_stub_call) ... ok
+test_timeout_never_falls_back_to_gpt (test_workflows.Workflows.test_timeout_never_falls_back_to_gpt) ... ok
+test_unknown_changed_conditions_invalidate_draft (test_workflows.Workflows.test_unknown_changed_conditions_invalidate_draft) ... ok
+test_unknown_question_is_not_forwarded (test_workflows.Workflows.test_unknown_question_is_not_forwarded) ... ok
+
+----------------------------------------------------------------------
+Ran 49 tests in 19.643s
+
+OK

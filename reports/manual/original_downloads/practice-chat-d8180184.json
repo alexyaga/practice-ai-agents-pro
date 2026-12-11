@@ -1,0 +1,190 @@
+{
+  "exported_at": "2026-12-11T13:08:24.253734+00:00",
+  "warning": "Экспорт содержит личные сведения из диалога и выполнен пользователем.",
+  "messages": [
+    {
+      "role": "user",
+      "text": "Могу ли я получить индивидуальную консультацию?"
+    },
+    {
+      "role": "assistant",
+      "text": "Выбран закрытый маршрут — «Заглушка Qwen». Нужны документы: Личный договор УЦ-2026-014; Подписанное дополнение №1: три консультации. Разрешаете специалисту обработку этих версий документов и помощнику по обращению — получение минимального итога (имя, номер договора, количество и основания) для черновика? Обработка внутри приложения; во внешний GPT эти данные не передаются."
+    },
+    {
+      "role": "user",
+      "text": "Разрешаю обработку выбранных документов"
+    },
+    {
+      "role": "assistant",
+      "text": "ТЕСТОВЫЙ ОТВЕТ ЗАГЛУШКИ: включены 3 индивидуальные консультации по 45 минут [addendum:2]. Дополнение заменяет количество: 3, а не 2+3."
+    }
+  ],
+  "events": [
+    {
+      "step": 1,
+      "turn": 1,
+      "role": "Координатор",
+      "route": "локальный",
+      "sources": [],
+      "handler": "код",
+      "status": "conditions_changed"
+    },
+    {
+      "step": 2,
+      "turn": 1,
+      "role": "Маршрутизатор",
+      "route": "закрытый",
+      "sources": [],
+      "handler": "код",
+      "status": "ok"
+    },
+    {
+      "step": 3,
+      "turn": 1,
+      "role": "Координатор",
+      "route": "закрытый",
+      "sources": [
+        "contract",
+        "addendum"
+      ],
+      "handler": "код",
+      "status": "sources_changed"
+    },
+    {
+      "step": 4,
+      "turn": 1,
+      "role": "Специалист по договору",
+      "route": "закрытый",
+      "sources": [
+        "contract",
+        "addendum"
+      ],
+      "handler": "код",
+      "status": "sources_selected"
+    },
+    {
+      "step": 5,
+      "turn": 1,
+      "role": "Контроль согласия",
+      "route": "закрытый",
+      "sources": [
+        "contract",
+        "addendum"
+      ],
+      "handler": "код",
+      "status": "awaiting_consent"
+    },
+    {
+      "step": 6,
+      "turn": 1,
+      "role": "Контроль согласия",
+      "route": "закрытый",
+      "sources": [
+        "contract",
+        "addendum"
+      ],
+      "handler": "код",
+      "status": "granted"
+    },
+    {
+      "step": 7,
+      "turn": 1,
+      "role": "Специалист по договору",
+      "route": "закрытый",
+      "sources": [
+        "contract",
+        "addendum"
+      ],
+      "handler": "Заглушка Qwen",
+      "status": "positive",
+      "test_result": true
+    }
+  ],
+  "mode": "positive",
+  "topic": "consultations",
+  "selected_docs": [
+    "contract",
+    "addendum"
+  ],
+  "grants": [
+    "addendum:5caec186f39c03c9:contract_analysis",
+    "addendum:5caec186f39c03c9:draft_minimal_fields",
+    "contract:b45ff5323e0d7f7c:contract_analysis",
+    "contract:b45ff5323e0d7f7c:draft_minimal_fields"
+  ],
+  "pending_consent": null,
+  "pending_task": null,
+  "conclusion": {
+    "status": "positive",
+    "count": 3,
+    "duration_minutes": 45,
+    "evidence": [
+      {
+        "doc_id": "addendum",
+        "section": "2",
+        "quote": "Пункт 2 договора изложить в новой редакции: учащейся предоставляются три индивидуальные консультации по 45 минут каждая. Новое количество заменяет прежние две консультации, а не суммируется с ними. Изменение действует с 05.12.2026."
+      }
+    ],
+    "text": "ТЕСТОВЫЙ ОТВЕТ ЗАГЛУШКИ: включены 3 индивидуальные консультации по 45 минут [addendum:2]. Дополнение заменяет количество: 3, а не 2+3.",
+    "test_result": true
+  },
+  "draft": null,
+  "confirmed": false,
+  "stub_calls": 1,
+  "public_calls": 0,
+  "public_attempts": 0,
+  "metrics": [],
+  "comparison": null,
+  "turn": 1,
+  "source_fingerprints": {
+    "contract": "b45ff5323e0d7f7c",
+    "addendum": "5caec186f39c03c9"
+  },
+  "mode_label": "Тест заглушки: положительный",
+  "api_configured": true,
+  "documents": [
+    {
+      "id": "program",
+      "title": "Открытая программа курса «Python для практики»",
+      "access": "open",
+      "version": "2.0",
+      "fingerprint": "d35520ac16de8949"
+    },
+    {
+      "id": "contract",
+      "title": "Личный договор УЦ-2026-014",
+      "access": "closed",
+      "version": "1.1",
+      "fingerprint": "b45ff5323e0d7f7c"
+    },
+    {
+      "id": "addendum",
+      "title": "Подписанное дополнение №1: три консультации",
+      "access": "closed",
+      "version": "1.1",
+      "fingerprint": "5caec186f39c03c9"
+    },
+    {
+      "id": "cancelled",
+      "title": "Тестовая альтернатива дополнения №1: отмена консультаций",
+      "access": "closed",
+      "version": "negative-1.1",
+      "fingerprint": "6a9387cd394c6d99"
+    },
+    {
+      "id": "registry",
+      "title": "Тестовый реестр: дополнение отсутствует",
+      "access": "closed",
+      "version": "missing-1.1",
+      "fingerprint": "0b2bce0e94ec64d7"
+    }
+  ],
+  "chat": {
+    "id": "d818018444b04d8ebe15c9fe2d5037ae",
+    "title": "ДЗ-03 — внешне общий личный вопрос",
+    "mode": "positive",
+    "message_count": 4,
+    "created_at": "2026-12-11T13:02:29.611759+00:00",
+    "updated_at": "2026-12-11T13:08:17.439876+00:00"
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "id": "eb75747c2308447fba494297ce802c56",
+  "title": "ДЗ-07 — отрицательный исход",
+  "created_at": "2026-12-11T13:11:21.804489+00:00",
+  "updated_at": "2026-12-11T13:11:52.252518+00:00",
+  "state": {
+    "messages": [
+      {
+        "role": "user",
+        "text": "Проверь, включены ли в моём договоре индивидуальные консультации с учётом дополнения. Если включены, составь запрос на одну из них."
+      },
+      {
+        "role": "assistant",
+        "text": "Выбран закрытый маршрут — «Заглушка Qwen». Нужны документы: Личный договор УЦ-2026-014; Тестовая альтернатива дополнения №1: отмена консультаций. Разрешаете специалисту обработку этих версий документов и помощнику по обращению — получение минимального итога (имя, номер договора, количество и основания) для черновика? Обработка внутри приложения; во внешний GPT эти данные не передаются."
+      },
+      {
+        "role": "user",
+        "text": "Разрешаю обработку выбранных документов"
+      },
+      {
+        "role": "assistant",
+        "text": "ТЕСТОВЫЙ ОТВЕТ ЗАГЛУШКИ: консультации не включены. В альтернативном подписанном дополнении они отменены [cancelled:2]. Черновик не создаётся."
+      }
+    ],
+    "events": [
+      {
+        "step": 1,
+        "turn": 1,
+        "role": "Координатор",
+        "route": "локальный",
+        "sources": [],
+        "handler": "код",
+        "status": "conditions_changed"
+      },
+      {
+        "step": 2,
+        "turn": 1,
+        "role": "Маршрутизатор",
+        "route": "закрытый",
+        "sources": [],
+        "handler": "код",
+        "status": "ok"
+      },
+      {
+        "step": 3,
+        "turn": 1,
+        "role": "Координатор",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "cancelled"
+        ],
+        "handler": "код",
+        "status": "sources_changed"
+      },
+      {
+        "step": 4,
+        "turn": 1,
+        "role": "Специалист по договору",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "cancelled"
+        ],
+        "handler": "код",
+        "status": "sources_selected"
+      },
+      {
+        "step": 5,
+        "turn": 1,
+        "role": "Контроль согласия",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "cancelled"
+        ],
+        "handler": "код",
+        "status": "awaiting_consent"
+      },
+      {
+        "step": 6,
+        "turn": 1,
+        "role": "Контроль согласия",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "cancelled"
+        ],
+        "handler": "код",
+        "status": "granted"
+      },
+      {
+        "step": 7,
+        "turn": 1,
+        "role": "Специалист по договору",
+        "route": "закрытый",
+        "sources": [
+          "contract",
+          "cancelled"
+        ],
+        "handler": "Заглушка Qwen",
+        "status": "negative",
+        "test_result": true
+      },
+      {
+        "step": 8,
+        "turn": 1,
+        "role": "Координатор",
+        "route": "закрытый",
+        "sources": [],
+        "handler": "код",
+        "status": "dependent_task_stopped"
+      }
+    ],
+    "mode": "negative",
+    "topic": "consultations",
+    "selected_docs": [
+      "contract",
+      "cancelled"
+    ],
+    "grants": [
+      "cancelled:6a9387cd394c6d99:contract_analysis",
+      "cancelled:6a9387cd394c6d99:draft_minimal_fields",
+      "contract:b45ff5323e0d7f7c:contract_analysis",
+      "contract:b45ff5323e0d7f7c:draft_minimal_fields"
+    ],
+    "pending_consent": null,
+    "pending_task": "draft_consultation",
+    "conclusion": {
+      "status": "negative",
+      "count": 0,
+      "duration_minutes": null,
+      "evidence": [
+        {
+          "doc_id": "cancelled",
+          "section": "2",
+          "quote": "Пункт 2 договора изложить в новой редакции: индивидуальные консультации не предоставляются. Изменение действует с 05.12.2026. Остальные условия сохраняются."
+        }
+      ],
+      "text": "ТЕСТОВЫЙ ОТВЕТ ЗАГЛУШКИ: консультации не включены. В альтернативном подписанном дополнении они отменены [cancelled:2]. Черновик не создаётся.",
+      "test_result": true
+    },
+    "draft": null,
+    "confirmed": false,
+    "stub_calls": 1,
+    "public_calls": 0,
+    "public_attempts": 0,
+    "metrics": [],
+    "comparison": null,
+    "turn": 1,
+    "source_fingerprints": {
+      "contract": "b45ff5323e0d7f7c",
+      "cancelled": "6a9387cd394c6d99"
+    }
+  }
+}
